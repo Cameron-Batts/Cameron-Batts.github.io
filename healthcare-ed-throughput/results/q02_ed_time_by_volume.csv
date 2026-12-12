@@ -1,0 +1,5 @@
+ed_volume,hospitals,median_minutes
+low,1608,120.0
+medium,911,166.0
+high,551,191.0
+very high,702,192.5
