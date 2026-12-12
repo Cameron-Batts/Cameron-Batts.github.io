@@ -476,7 +476,8 @@
 </section>
 <!-- FEATURED PROJECT -->
 <section class="section" id="featured" style="border-top: 1px solid var(--gray-100);">
-<h2 class="section-title">Featured Projects</h2><div class="projects-grid"><div class="project-card"><img alt="Power BI healthcare dashboard preview" class="card-img" src="powerbi_dashboard.png"/><span class="tag">Power BI · Healthcare Operations</span><h3>Healthcare Operations &amp; Workforce Analytics Dashboard</h3><hr class="card-divider"/><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Bring together personnel coverage, qualifications, inbound/outbound staffing and access-to-care views for healthcare operations.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Built a multi-page dashboard for workforce, qualifications, inbound/outbound staffing and access-to-care views; reviewed the supplied static export.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">One view of staffing coverage, qualifications, personnel moves and access to care for leadership decisions.</div></div><div class="project-links"><a class="project-link" href="powerbi_healthcare_operations.html" rel="noopener" target="_blank">View Analysis</a><a class="project-link" href="healthcare_operations_dashboard.pdf" rel="noopener" target="_blank">View Export</a></div></div>
+<h2 class="section-title">Featured Projects</h2><div class="projects-grid"><div class="project-card"><img alt="Bar chart of median emergency department minutes by ED volume" class="card-img" loading="lazy" src="healthcare_ed_preview.svg"/><span class="tag">SQL · Healthcare Operations</span><h3>Emergency Department Wait Times Across U.S. Hospitals</h3><hr class="card-divider"/><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Find where patients spend the longest time in U.S. emergency departments and what goes with long stays.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Loaded CMS Care Compare data for 4,081 hospitals into SQLite, cleaned and pivoted it in SQL, and analyzed it with CTEs and window functions.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">The slowest quarter of EDs lose 4.2x more patients before they are seen (2.95% vs. 0.7%). Mental health patients spend a median 247 minutes in the ED, versus 157 for other patients.</div></div><div class="project-links"><a class="project-link" href="healthcare_ed_throughput.html">View Analysis</a><a class="project-link" href="https://github.com/Cameron-Batts/Cameron-Batts.github.io/tree/main/healthcare-ed-throughput" rel="noopener" target="_blank">View SQL</a></div></div>
+<div class="project-card"><img alt="Power BI healthcare dashboard preview" class="card-img" src="powerbi_dashboard.png"/><span class="tag">Power BI · Healthcare Operations</span><h3>Healthcare Operations &amp; Workforce Analytics Dashboard</h3><hr class="card-divider"/><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Bring together personnel coverage, qualifications, inbound/outbound staffing and access-to-care views for healthcare operations.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Built a multi-page dashboard for workforce, qualifications, inbound/outbound staffing and access-to-care views; reviewed the supplied static export.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">One view of staffing coverage, qualifications, personnel moves and access to care for leadership decisions.</div></div><div class="project-links"><a class="project-link" href="powerbi_healthcare_operations.html" rel="noopener" target="_blank">View Analysis</a><a class="project-link" href="healthcare_operations_dashboard.pdf" rel="noopener" target="_blank">View Export</a></div></div>
 <div class="project-card">
 <img alt="Tableau Sales Dashboard" class="card-img" src="tableau_dashboard.png"/>
 <span class="tag">Tableau  ·  Sales Analytics  ·  Data Visualization</span>
@@ -516,17 +517,7 @@
 <div class="project-links"><a class="project-link" href="sas_us_aviation_industry_trends.html" rel="noopener" target="_blank">View Analysis</a>
 <a class="project-link" href="https://github.com/Cameron-Batts/SAS-US-Aviation-Industry-Trends" rel="noopener" target="_blank">View Code</a></div>
 </div>
-<div class="project-card">
-<img alt="SAS Megacorp Acquisition Analysis" class="card-img" src="megacorp_exploration_dashboard.png"/>
-<span class="tag">SAS Viya • Acquisition Analytics</span>
-<h3>Megacorp Acquisition Analysis</h3>
-<hr class="card-divider"/>
-<div class="card-section"><div class="card-label">Problem</div><div class="card-body">Explore operational and financial acquisition risks in a fictional company.</div></div>
-<div class="card-section"><div class="card-label">Approach</div><div class="card-body">Reviewed reliability, facility geography and product-line profit using SAS Viya.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">Identified the loss-making product lines and KPI definitions to align before a decision.</div></div>
-<div class="project-links"><a class="project-link" href="sas_megacorp_acquisition.html" rel="noopener" target="_blank">View Analysis</a>
-<a class="project-link" href="https://github.com/Cameron-Batts/SAS-Megacorp-Acquisition-Analysis" rel="noopener" target="_blank">View Code</a></div>
-</div>
+
 </div>
 </section>
 <!-- WORK TABS -->
@@ -535,13 +526,17 @@
 <h2 class="section-title">Project Library</h2>
 <div class="tabs-wrapper">
 <div aria-label="Project categories" class="tab-bar" role="tablist">
-<button aria-controls="powerbi" aria-selected="true" class="tab-btn active" data-tab="powerbi" id="tab-powerbi" role="tab" tabindex="0">Power BI</button><button aria-controls="tableau" aria-selected="false" class="tab-btn" data-tab="tableau" id="tab-tableau" role="tab" tabindex="-1">Tableau</button><button aria-controls="sas" aria-selected="false" class="tab-btn" data-tab="sas" id="tab-sas" role="tab" tabindex="-1">SAS Viya</button><button aria-controls="python" aria-selected="false" class="tab-btn" data-tab="python" id="tab-python" role="tab" tabindex="-1">Python</button><button aria-controls="r" aria-selected="false" class="tab-btn" data-tab="r" id="tab-r" role="tab" tabindex="-1">R</button></div>
+<button aria-controls="sql" aria-selected="true" class="tab-btn active" data-tab="sql" id="tab-sql" role="tab" tabindex="0">SQL</button><button aria-controls="powerbi" aria-selected="false" class="tab-btn" data-tab="powerbi" id="tab-powerbi" role="tab" tabindex="-1">Power BI</button><button aria-controls="tableau" aria-selected="false" class="tab-btn" data-tab="tableau" id="tab-tableau" role="tab" tabindex="-1">Tableau</button><button aria-controls="sas" aria-selected="false" class="tab-btn" data-tab="sas" id="tab-sas" role="tab" tabindex="-1">SAS Viya</button><button aria-controls="python" aria-selected="false" class="tab-btn" data-tab="python" id="tab-python" role="tab" tabindex="-1">Python</button><button aria-controls="r" aria-selected="false" class="tab-btn" data-tab="r" id="tab-r" role="tab" tabindex="-1">R</button></div>
 <!-- PYTHON TAB -->
 <!-- SQL TAB -->
 <!-- TABLEAU TAB -->
 <!-- POWER BI TAB -->
 <!-- SAS VIYA TAB -->
-<div aria-labelledby="tab-r" class="tab-panel" id="r" role="tabpanel" tabindex="0">
+<div aria-labelledby="tab-sql" class="tab-panel active" id="sql" role="tabpanel" tabindex="0">
+<div class="projects-grid">
+<div class="project-card"><img alt="Bar chart of median emergency department minutes by ED volume" class="card-img" loading="lazy" src="healthcare_ed_preview.svg"/><span class="tag">SQL · Healthcare Operations</span><h3>Emergency Department Wait Times Across U.S. Hospitals</h3><hr class="card-divider"/><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Find where patients spend the longest time in U.S. emergency departments and what goes with long stays.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Loaded CMS Care Compare data for 4,081 hospitals into SQLite, cleaned and pivoted it in SQL, and analyzed it with CTEs and window functions.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">The slowest quarter of EDs lose 4.2x more patients before they are seen (2.95% vs. 0.7%). Mental health patients spend a median 247 minutes in the ED, versus 157 for other patients.</div></div><div class="project-links"><a class="project-link" href="healthcare_ed_throughput.html">View Analysis</a><a class="project-link" href="https://github.com/Cameron-Batts/Cameron-Batts.github.io/tree/main/healthcare-ed-throughput" rel="noopener" target="_blank">View SQL</a></div></div>
+</div>
+</div><div aria-labelledby="tab-r" class="tab-panel" id="r" role="tabpanel" tabindex="0">
 <div class="projects-grid">
 <div class="project-card">
 <span class="tag">R · Financial Risk · Survival Analysis</span>
@@ -871,7 +866,7 @@
 </div>
 </div>
 </div>
-</div><div aria-labelledby="tab-powerbi" class="tab-panel active" id="powerbi" role="tabpanel" tabindex="0">
+</div><div aria-labelledby="tab-powerbi" class="tab-panel" id="powerbi" role="tabpanel" tabindex="0">
 <div class="projects-grid">
 <div class="project-card"><img alt="Power BI healthcare dashboard preview" class="card-img" src="powerbi_dashboard.png"/><span class="tag">Power BI · Healthcare Operations</span><h3>Healthcare Operations &amp; Workforce Analytics Dashboard</h3><hr class="card-divider"/><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Bring together personnel coverage, qualifications, inbound/outbound staffing and access-to-care views for healthcare operations.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Built a multi-page dashboard for workforce, qualifications, inbound/outbound staffing and access-to-care views; reviewed the supplied static export.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">One view of staffing coverage, qualifications, personnel moves and access to care for leadership decisions.</div></div><div class="project-links"><a class="project-link" href="powerbi_healthcare_operations.html" rel="noopener" target="_blank">View Analysis</a><a class="project-link" href="healthcare_operations_dashboard.pdf" rel="noopener" target="_blank">View Export</a></div></div>
 </div>

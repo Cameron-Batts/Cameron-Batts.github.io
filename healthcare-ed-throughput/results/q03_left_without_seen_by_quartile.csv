@@ -1,0 +1,5 @@
+time_quartile,hospitals,min_minutes,max_minutes,avg_left_without_seen_pct
+1,943,42.0,121.0,0.7
+2,943,121.0,151.0,1.18
+3,943,151.0,191.0,1.95
+4,943,191.0,413.0,2.95
