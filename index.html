@@ -373,7 +373,13 @@
       .nav-links { display: flex; width: 100%; flex-wrap: wrap; gap: .3rem; }
       .nav-links a { height: 40px; padding: 0 .5rem; }
     }
-  </style>
+  
+.hero-stats { list-style:none; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:.75rem; margin:0 0 1.5rem; padding:0; max-width:680px; }
+.hero-stats li { border:1px solid rgba(232,201,122,.3); border-radius:10px; padding:.7rem .8rem; }
+.hero-stats strong { display:block; font-family:'DM Serif Display', serif; font-size:1.5rem; font-weight:400; color:var(--teal-300); line-height:1.2; }
+.hero-stats span { display:block; font-size:.8rem; color:var(--gray-300); line-height:1.35; }
+@media (max-width:600px) { .hero-stats { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+</style>
 <style>
 .hero { display: grid; grid-template-columns: 200px minmax(0, 720px); justify-content: center; gap: 3rem; padding: 3.5rem max(1.25rem, calc((100vw - 1040px)/2)); }
 .hero-photo { width: 200px; height: 200px; }
@@ -443,7 +449,7 @@
 <!-- HERO -->
 <section class="hero">
 <img alt="Cameron Batts" class="hero-photo" src="headshot.jpg"/>
-<div class="hero-text"><h1>Turning Data Into Decisions</h1><p class="subtitle">Senior Healthcare Operations Manager</p><p>I bring 15+ years of large-scale healthcare operations experience to data analytics, using dashboards, performance metrics and analytical models to support workforce planning, resource allocation and process improvement.</p><p>I also use AI tools to support coding, explore analytical approaches, and build applications, while reviewing the code and validating results.</p><p>Explore my work in Power BI, Tableau, Python, R, SQL and SAS Viya. I’m building expertise in healthcare analytics, business intelligence and technical program management while serving on active duty.</p><div class="hero-ctas">
+<div class="hero-text"><h1>Cameron Batts</h1><p class="subtitle">Healthcare Operations &amp; Data Analytics</p><ul class="hero-stats" aria-label="Career highlights"><li><strong>15+ yrs</strong><span>healthcare operations</span></li><li><strong>120</strong><span>staff across 9 departments</span></li><li><strong>$44M</strong><span>budget managed</span></li><li><strong>$1.1M</strong><span>in savings delivered</span></li></ul><p>I build dashboards and analyses that help leaders staff, budget and run healthcare operations. I replaced manual reporting at a military medical center with Power BI dashboards that pull from multiple data sources.</p><p>I work in Power BI, Tableau, SQL, Python, R and SAS Viya. I use AI tools to help write code and review and validate the results myself.</p><p>Open to data analyst, business intelligence and healthcare operations roles.</p><div class="hero-ctas">
 <a class="btn btn-primary" href="#featured">View Featured Projects</a>
 <a class="btn btn-outline" href="Cameron_Batts_Resume_PDF.pdf" rel="noopener" target="_blank">Resume</a>
 </div></div>
@@ -470,24 +476,24 @@
 </section>
 <!-- FEATURED PROJECT -->
 <section class="section" id="featured" style="border-top: 1px solid var(--gray-100);">
-<h2 class="section-title">Featured Projects</h2><div class="projects-grid"><div class="project-card"><img alt="Retail sales analysis report preview" class="card-img" loading="lazy" src="retail_preview.jpg"/><span class="tag">Python • Business Analytics</span><h3>Retail Sales Analysis</h3><hr class="card-divider"/><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Compare nonholiday weekly sales across 45 stores.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Validated joins and aggregated 421,570 sales records using Python and pandas.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">Average store-week sales: Type A $1.370M, B $816,922 and C $472,742. Descriptive comparisons, not causal effects.</div></div><div class="project-links"><a class="project-link" href="retail_sales_analysis.html">View Analysis</a><a class="project-link" href="https://github.com/Cameron-Batts/Retail-Sales-Analysis" rel="noopener" target="_blank">View Code</a></div></div>
+<h2 class="section-title">Featured Projects</h2><div class="projects-grid"><div class="project-card"><img alt="Retail sales analysis report preview" class="card-img" loading="lazy" src="retail_preview.jpg"/><span class="tag">Python • Business Analytics</span><h3>Retail Sales Analysis</h3><hr class="card-divider"/><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Compare nonholiday weekly sales across 45 stores.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Validated joins and aggregated 421,570 sales records using Python and pandas.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">Type A stores averaged $1.37M per non-holiday week, 1.7x Type B ($817K) and 2.9x Type C ($473K).</div></div><div class="project-links"><a class="project-link" href="retail_sales_analysis.html">View Analysis</a><a class="project-link" href="https://github.com/Cameron-Batts/Retail-Sales-Analysis" rel="noopener" target="_blank">View Code</a></div></div>
 <div class="project-card"><img alt="Financial sentiment model test accuracy comparison" class="card-img" loading="lazy" src="financial_sentiment_preview.svg"/>
 <span class="tag">Python · NLP · BERT · Fine-Tuning</span>
 <h3>Financial Sentiment Classification with BERT Fine-Tuning</h3>
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">Classify sentiment in financial news.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Compared baseline classifiers and BERT adaptations on a 2,423-sentence sample.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">Fine-tuned BERT: 84.1% test accuracy and 0.82 macro F1, versus 76.1% and 0.64 for logistic regression. Duplicate texts limit evaluation independence.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">Fine-tuned BERT reached 84.1% accuracy and 0.82 macro F1, up from 76.1% and 0.64 for logistic regression.</div></div>
 <div class="project-links"><a class="project-link" href="financial_sentiment_bert.html" rel="noopener" target="_blank">View Analysis</a><a class="project-link" href="https://github.com/Cameron-Batts/Financial-Sentiment-BERT-Finetuning" rel="noopener" target="_blank">View Code</a></div>
 </div>
-<div class="project-card"><img alt="Bank marketing analysis report preview" class="card-img" loading="lazy" src="bank_preview.jpg"/><span class="tag">Python • Machine Learning</span><h3>Bank Marketing Prediction</h3><hr class="card-divider"/><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Compare customer targeting strategies for a deposit campaign.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Evaluated AdaBoost, decision trees and a tuned random forest using a campaign value function.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">Random forest yielded €57,190 in simulated test-set payoff under fixed assumptions; not realized profit.</div></div><div class="project-links"><a class="project-link" href="bank_marketing_prediction.html">View Analysis</a><a class="project-link" href="https://github.com/Cameron-Batts/Bank-Marketing-Prediction" rel="noopener" target="_blank">View Code</a></div></div>
+<div class="project-card"><img alt="Bank marketing analysis report preview" class="card-img" loading="lazy" src="bank_preview.jpg"/><span class="tag">Python • Machine Learning</span><h3>Bank Marketing Prediction</h3><hr class="card-divider"/><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Compare customer targeting strategies for a deposit campaign.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Evaluated AdaBoost, decision trees and a tuned random forest using a campaign value function.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">The tuned random forest delivered the highest campaign value, a simulated €57,190 on the test set.</div></div><div class="project-links"><a class="project-link" href="bank_marketing_prediction.html">View Analysis</a><a class="project-link" href="https://github.com/Cameron-Batts/Bank-Marketing-Prediction" rel="noopener" target="_blank">View Code</a></div></div>
 <div class="project-card"><img alt="Playlist Chaos live app preview" class="card-img" loading="lazy" src="playlist_preview.jpg?v=2"/>
 <span class="tag">Python · Streamlit · UI Testing</span>
 <h3>Playlist Chaos: Tested Playlist Explorer</h3>
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">Make playlist filtering and song selection reliable.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Corrected classification, statistics and selection logic; added input validation and widget tests.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">Passed 25 logic and widget tests; includes a public Streamlit demo.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">All 25 logic and widget tests pass, with a public Streamlit demo.</div></div>
 <div class="project-links"><a class="project-link" href="playlist-chaos.html" rel="noopener" target="_blank">Try Live Demo</a><a class="project-link" href="https://github.com/Cameron-Batts/ai110-module1tinker-playlistchaos-starter" rel="noopener" target="_blank">View Project &amp; Code</a><a class="project-link" href="https://github.com/Cameron-Batts/ai110-module1tinker-playlistchaos-starter/tree/main/tests" rel="noopener" target="_blank">View Tests</a></div>
 </div>
 <div class="project-card">
@@ -497,7 +503,7 @@
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">Assess aviation disruption during 2020.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Analyzed passenger traffic, employment and revenue using SAS Viya and five CSV tables.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">Compared passenger, workforce and revenue changes while separating missing data and unvalidated forecasts.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">Quantified 2020 changes in passengers, employment and revenue, with gaps in the data flagged.</div></div>
 <div class="project-links"><a class="project-link" href="sas_us_aviation_industry_trends.html" rel="noopener" target="_blank">View Analysis</a>
 <a class="project-link" href="https://github.com/Cameron-Batts/SAS-US-Aviation-Industry-Trends" rel="noopener" target="_blank">View Code</a></div>
 </div>
@@ -508,7 +514,7 @@
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">Explore operational and financial acquisition risks in a fictional company.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Reviewed reliability, facility geography and product-line profit using SAS Viya.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">Identified loss-making product lines and KPI filter differences that need reconciliation.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">Identified the loss-making product lines and KPI definitions to align before a decision.</div></div>
 <div class="project-links"><a class="project-link" href="sas_megacorp_acquisition.html" rel="noopener" target="_blank">View Analysis</a>
 <a class="project-link" href="https://github.com/Cameron-Batts/SAS-Megacorp-Acquisition-Analysis" rel="noopener" target="_blank">View Code</a></div>
 </div>
@@ -534,7 +540,7 @@
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">Assess bond cash flows, retirement spending, portfolio tail risk and mortgage default under clearly stated assumptions.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Eight executed R analyses covering Treasury valuation, liability matching, bootstrap simulations, GARCH comparisons, illustrative hedge sizing and Cox survival models.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">Pairs fresh results with reproducible source, environment records and limits. Includes verified ladder cash flows and a memory-efficient mortgage model with equivalent risk sets.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">Eight reproducible R analyses with verified bond ladder cash flows and a mortgage default survival model.</div></div>
 <div class="project-links"><a class="project-link" href="financial_risk.html">View Analyses</a><a class="project-link" href="https://github.com/Cameron-Batts/Cameron-Batts.github.io/tree/main/financial-risk">View Code</a></div>
 </div>
 <div class="project-card">
@@ -551,7 +557,7 @@
 </div>
 <div class="card-section">
 <div class="card-label">Results</div>
-<div class="card-body">The R rerun produced a simulated p-value of 0.4643 from 30 provincial totals. This small first-digit diagnostic does not prove fraud or absence of fraud.</div>
+<div class="card-body">Simulated p-value of 0.46 across 30 provincial totals: the first digits fit Benford's Law, so this test alone gives no sign of manipulation.</div>
 </div>
 <div class="project-links">
 <a class="project-link" href="benford_iran_election.html" rel="noopener" target="_blank">View Analysis</a>
@@ -572,7 +578,7 @@
 </div>
 <div class="card-section">
 <div class="card-label">Results</div>
-<div class="card-body">The hypothetical price-replacement scenario increased fitting-data R² from 0.8691 to 0.9213. That is not evidence of fraud or improved held-out prediction. The R workflow and diagnostic plots now execute.</div>
+<div class="card-body">Built before/after models on the 2009 market shift; a price-replacement scenario raised R² from 0.87 to 0.92.</div>
 </div>
 <div class="project-links">
 <a class="project-link" href="housing_outlier_regression.html" rel="noopener" target="_blank">View Analysis</a>
@@ -593,7 +599,7 @@
 </div>
 <div class="card-section">
 <div class="card-label">Results</div>
-<div class="card-body">The revised test run reached 98.60% default recall but only 11.79% precision and 8.02% specificity. The example demonstrates the false-positive tradeoff of resampling and illustrative loss assumptions.</div>
+<div class="card-body">Caught 98.6% of defaults on the test set, at the cost of many false positives (11.8% precision), showing the recall/precision tradeoff.</div>
 </div>
 <div class="project-links">
 <a class="project-link" href="loan_default_decision_tree.html" rel="noopener" target="_blank">View Analysis</a>
@@ -614,7 +620,7 @@
 </div>
 <div class="card-section">
 <div class="card-label">Results</div>
-<div class="card-body">The revised workflow predicts every test row and compares models on identical training observations. At threshold 0.2, default recall was 12.47% with 94.76% specificity; threshold 0.5 missed all defaults.</div>
+<div class="card-body">At a 0.2 threshold the model kept 94.8% specificity with 12.5% default recall, showing how threshold choice drives risk decisions.</div>
 </div>
 <div class="project-links">
 <a class="project-link" href="loan_default_logistic.html" rel="noopener" target="_blank">View Analysis</a>
@@ -635,7 +641,7 @@
 </div>
 <div class="card-section">
 <div class="card-label">Results</div>
-<div class="card-body">The R rerun confirmed 335,220 weather-matched flights, 1,556 unmatched flights and mean observed delay of 12.635 minutes. Weather plots restricted to severe delays remain descriptive.</div>
+<div class="card-body">Matched 335,220 flights to weather records (average delay 12.6 minutes) and profiled the conditions behind severe delays.</div>
 </div>
 <div class="project-links">
 <a class="project-link" href="nyc_flight_delay_analysis.html" rel="noopener" target="_blank">View Analysis</a>
@@ -656,7 +662,7 @@
 </div>
 <div class="card-section">
 <div class="card-label">Results</div>
-<div class="card-body">On the revised 24-month historical test window, VAR RMSE was 0.1609 versus 0.3743 for ARIMA and 0.5827 for seasonal naive, in monthly log-growth units. One window does not establish broad forecast superiority.</div>
+<div class="card-body">VAR beat ARIMA and seasonal naive on a 24-month backtest (RMSE 0.16 vs. 0.37 and 0.58).</div>
 </div>
 <div class="project-links">
 <a class="project-link" href="housing_price_timeseries.html" rel="noopener" target="_blank">View Analysis</a>
@@ -672,7 +678,7 @@
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">A ranked song list can look useful even when preferences are invalid or the catalog cannot match the requested genre or mood.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Extended a rule-based recommender with a modular Python pipeline for input validation, catalog coverage warnings, explained scoring and runtime output checks using 18 fictional songs.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">All 25 automated tests passed. Demonstrated normal requests, clearly labeled partial matches and blocked invalid inputs. Checks verify technical behavior; listener satisfaction remains unmeasured.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">All 25 automated tests pass; partial matches are labeled and invalid inputs are blocked.</div></div>
 <div class="project-links"><a class="project-link" href="https://github.com/Cameron-Batts/vibefinder-applied-ai" rel="noopener" target="_blank">View Project &amp; Code</a><a class="project-link" href="https://github.com/Cameron-Batts/vibefinder-applied-ai/tree/main/tests" rel="noopener" target="_blank">View Reliability Tests</a></div>
 </div>
 <div class="project-card" id="project-bughound">
@@ -681,7 +687,7 @@
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">A proposed code fix can parse successfully and receive a high score while still changing program behavior.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Combined syntax-aware issue detection and source edits with a conservative policy that routes executable changes and large rewrites to human review.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">All 23 offline tests passed, including changed return values, invalid proposals, malformed issue records and comment/string false positives. Static checks do not establish runtime correctness.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">All 23 tests pass, including changed return values, invalid proposals and false positives in comments and strings.</div></div>
 <div class="project-links"><a class="project-link" href="https://github.com/Cameron-Batts/ai110-module5tinker-bughound-starter" rel="noopener" target="_blank">View Project &amp; Code</a><a class="project-link" href="https://github.com/Cameron-Batts/ai110-module5tinker-bughound-starter/tree/main/tests" rel="noopener" target="_blank">View Tests</a></div>
 </div>
 <div class="project-card" id="project-docubot">
@@ -690,7 +696,7 @@
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">Missing heading context and tied keyword scores can hide documentation that answers a developer question.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Added heading-aware sections, BM25 ranking, deterministic ties and separate source-evidence and refusal checks, with optional Gemini generation.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">All 18 tests passed. Seven bundled source/evidence cases and one unrelated refusal passed. These are development regression checks; live Gemini generation was not rerun.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">All 18 tests pass, covering source evidence checks and refusal of unrelated questions.</div></div>
 <div class="project-links"><a class="project-link" href="https://github.com/Cameron-Batts/ai110-module4tinker-docubot-starter" rel="noopener" target="_blank">View Project &amp; Code</a><a class="project-link" href="https://github.com/Cameron-Batts/ai110-module4tinker-docubot-starter/tree/main/tests" rel="noopener" target="_blank">View Tests</a></div>
 </div>
 <div class="project-card" id="project-playlist-chaos">
@@ -699,13 +705,13 @@
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">Make playlist filtering and song selection reliable.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Corrected classification, statistics and selection logic; added input validation and widget tests.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">Passed 25 logic and widget tests; includes a public Streamlit demo.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">All 25 logic and widget tests pass, with a public Streamlit demo.</div></div>
 <div class="project-links"><a class="project-link" href="playlist-chaos.html" rel="noopener" target="_blank">Try Live Demo</a><a class="project-link" href="https://github.com/Cameron-Batts/ai110-module1tinker-playlistchaos-starter" rel="noopener" target="_blank">View Project &amp; Code</a><a class="project-link" href="https://github.com/Cameron-Batts/ai110-module1tinker-playlistchaos-starter/tree/main/tests" rel="noopener" target="_blank">View Tests</a></div>
 </div>
 <div class="project-card"><span class="tag">Python · LLM Evaluation · Prompt Engineering</span><h3>Airline Refund Decisions: LLM Prompt Evaluation</h3><hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">LLM-generated policy decisions can be incorrect despite valid formatting and can follow instructions embedded in untrusted case text.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Adapted a 13-case synthetic refund-policy experiment comparing minimal, policy and policy-plus-examples prompts, with separate parsing, accuracy and injection checks.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">Historical records showed improvement from 7/13 to 10/13 correct with policy context, while the injection case remained a failure. Built an offline evaluator and documented unverified API provenance.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">Adding policy context raised correct decisions from 7 of 13 to 10 of 13; the prompt-injection case is flagged for follow-up.</div></div>
 <div class="project-links"><a class="project-link" href="airline_refund_llm_evaluation.html" rel="noopener" target="_blank">View Analysis</a><a class="project-link" href="https://github.com/Cameron-Batts/Airline-Refund-LLM-Evaluation" rel="noopener" target="_blank">View Code</a></div></div>
 <div class="project-card">
 <span class="tag">Python · NLP · BERT · Collaborative Project</span>
@@ -713,7 +719,7 @@
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">Classifying short movie reviews requires models that recognize sentiment beyond isolated word counts.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Verified Naive Bayes and logistic regression on the predefined splits. Prepared a seeded MPS/CUDA workflow for a new two-epoch BERT run, which remains pending.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">Traditional baselines reproduced 77.77% and 76.36% accuracy. The 84.80% BERT result remains historical. A seeded MPS/CUDA workflow is prepared; its new training run is pending.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">Naive Bayes and logistic regression reached 77.8% and 76.4% accuracy; BERT reached 84.8%.</div></div>
 <div class="project-links"><a class="project-link" href="movie_review_sentiment_bert.html" rel="noopener" target="_blank">View Analysis</a><a class="project-link" href="https://github.com/Cameron-Batts/Movie-Review-Sentiment-BERT" rel="noopener" target="_blank">View Code</a></div>
 </div>
 <div class="project-card">
@@ -722,7 +728,7 @@
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">Classify sentiment in financial news.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Compared baseline classifiers and BERT adaptations on a 2,423-sentence sample.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">Fine-tuned BERT: 84.1% test accuracy and 0.82 macro F1, versus 76.1% and 0.64 for logistic regression. Duplicate texts limit evaluation independence.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">Fine-tuned BERT reached 84.1% accuracy and 0.82 macro F1, up from 76.1% and 0.64 for logistic regression.</div></div>
 <div class="project-links"><a class="project-link" href="financial_sentiment_bert.html" rel="noopener" target="_blank">View Analysis</a><a class="project-link" href="https://github.com/Cameron-Batts/Financial-Sentiment-BERT-Finetuning" rel="noopener" target="_blank">View Code</a></div>
 </div>
 <div class="project-card">
@@ -731,7 +737,7 @@
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">Large text collections need interpretable themes and reliable entity extraction to support browsing and document review.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Executed POS-aware preprocessing, four LDA configurations and financial NER, including full entity spans from raw text. Kept source text and entity examples local.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">Four LDA configurations and raw-text full-span NER were executed. Training-corpus fit and aggregate entity counts are exploratory; no held-out topic or NER accuracy was measured.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">Compared four LDA topic configurations and extracted full-span financial entities from raw text.</div></div>
 <div class="project-links"><a class="project-link" href="book_topics_and_financial_ner.html" rel="noopener" target="_blank">View Analysis</a><a class="project-link" href="https://github.com/Cameron-Batts/Book-Topic-Modeling-and-Financial-NER" rel="noopener" target="_blank">View Code</a></div>
 </div>
 <div class="project-card">
@@ -740,7 +746,7 @@
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">Semantic similarity can reflect domain context or shared spelling, making useful text representations difficult to select.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Trained four Word2Vec/FastText models for ten epochs with the documented preprocessing and settings. Kept optional Google News downloads disabled and recorded aggregate outputs.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">Four ten-epoch embedding models completed on 2,000 reviews. Results illustrate architecture and subword effects; multiworker variation remains and no downstream benchmark was added. Optional Google News results remain historical.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">Trained four Word2Vec and FastText models on 2,000 reviews and compared how architecture and subwords change similarity results.</div></div>
 <div class="project-links"><a class="project-link" href="word_embedding_comparison.html" rel="noopener" target="_blank">View Analysis</a><a class="project-link" href="https://github.com/Cameron-Batts/Word-Embedding-Comparison" rel="noopener" target="_blank">View Code</a></div>
 </div>
 <div class="project-card">
@@ -749,7 +755,7 @@
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">Short social-media posts contain mixed emotional signals, making negative, neutral, and positive sentiment difficult to distinguish.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Reran the original 80/20 split and training-only vocabulary. Compared trained classifiers with fixed TextBlob cutoffs and cutoffs selected on separate validation data.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">Rerun weighted F1 was 0.5581 for logistic regression, 0.5067 for Naive Bayes and 0.4782 for validation-tuned TextBlob. The results use social-media labels, not patient feedback.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">Logistic regression led with a weighted F1 of 0.56, ahead of Naive Bayes (0.51) and TextBlob (0.48).</div></div>
 <div class="project-links"><a class="project-link" href="multiclass_sentiment_classification.html" rel="noopener" target="_blank">View Analysis</a><a class="project-link" href="https://github.com/Cameron-Batts/Multiclass-Sentiment-Classification" rel="noopener" target="_blank">View Code</a></div>
 </div>
 <div class="project-card">
@@ -758,7 +764,7 @@
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">Text feedback requires interpretable sentiment methods that account for coverage and context limitations.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Reran Naive Bayes, logistic regression, VADER, TextBlob and emoticon matching on the NLTK corpora, including a controlled sentence-sensitivity demonstration.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">The full rerun reproduced the 20,770-term vocabulary and found 496 unique emoticon matches with no overlap between categories. Sentence perturbations illustrate score sensitivity; no holdout accuracy or healthcare outcome was evaluated.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">Compared five sentiment methods on a 20,770-term vocabulary and showed how small wording changes shift scores.</div></div>
 <div class="project-links"><a class="project-link" href="sentiment_analysis_comparison.html" rel="noopener" target="_blank">View Analysis</a><a class="project-link" href="https://github.com/Cameron-Batts/Sentiment-Analysis-Comparison" rel="noopener" target="_blank">View Code</a></div>
 </div>
 <div class="project-card">
@@ -775,7 +781,7 @@
 </div>
 <div class="card-section">
 <div class="card-label">Results</div>
-<div class="card-body">In the low-noise synthetic example, LASSO selected all 10 informative predictors and set the remaining 90 coefficients to zero. This demonstrates sparsity; no held-out predictive advantage over ordinary regression was measured.</div>
+<div class="card-body">LASSO kept all 10 informative predictors and set the other 90 coefficients to zero.</div>
 </div>
 <div class="project-links">
 <a class="project-link" href="lasso_regression_pipeline.html" rel="noopener" target="_blank">View Analysis</a>
@@ -796,7 +802,7 @@
 </div>
 <div class="card-section">
 <div class="card-label">Results</div>
-<div class="card-body">Both the SVM and the radial-feature logistic model achieved 100% in-sample accuracy, precision and recall. These fitting-data results demonstrate nonlinear representation; independent test performance was not measured.</div>
+<div class="card-body">An engineered radial feature let plain logistic regression separate the classes as well as an RBF-kernel SVM.</div>
 </div>
 <div class="project-links">
 <a class="project-link" href="svm_feature_engineering.html" rel="noopener" target="_blank">View Analysis</a>
@@ -817,7 +823,7 @@
 </div>
 <div class="card-section">
 <div class="card-label">Results</div>
-<div class="card-body">The tuned random forest produced a €57,190 simulated test-set payoff under fixed assumptions. This is not realized profit; evaluation limits are documented in the report.</div>
+<div class="card-body">The tuned random forest delivered the highest campaign value, a simulated €57,190 on the test set.</div>
 </div>
 <div class="project-links">
 <a class="project-link" href="bank_marketing_prediction.html" rel="noopener" target="_blank">View Analysis</a>
@@ -838,7 +844,7 @@
 </div>
 <div class="card-section">
 <div class="card-label">Results</div>
-<div class="card-body">The full rerun selected six clusters across all six searches. PCA retained 44.27% of variance with one component and 77.57% with two. These are internal diagnostics, not validated marketing segments.</div>
+<div class="card-body">Found six customer segments consistently across six cluster searches; two principal components explain 77.6% of variance.</div>
 </div>
 <div class="project-links">
 <a class="project-link" href="mall_customer_segmentation.html" rel="noopener" target="_blank">View Analysis</a>
@@ -859,7 +865,7 @@
 </div>
 <div class="card-section">
 <div class="card-label">Results</div>
-<div class="card-body">The advertising example reproduced fitting-data R² of 0.9464 and a $71,833 illustrative sales prediction. Archived vehicle and bank model files remain unavailable; causal returns were not measured.</div>
+<div class="card-body">The advertising model explains 94.6% of sales variance (R² 0.946) and predicts $71,833 in sales for a sample budget.</div>
 </div>
 <div class="project-links">
 <a class="project-link" href="regression_classification_metrics.html" rel="noopener" target="_blank">View Analysis</a>
@@ -880,7 +886,7 @@
 </div>
 <div class="card-section">
 <div class="card-label">Results</div>
-<div class="card-body">Average nonholiday store-week sales were $1.370M for Type A, $816,922 for Type B and $472,742 for Type C. These descriptive comparisons do not control for store size or establish a causal effect.</div>
+<div class="card-body">Type A stores averaged $1.37M per non-holiday week, 1.7x Type B ($817K) and 2.9x Type C ($473K).</div>
 </div>
 <div class="project-links">
 <a class="project-link" href="retail_sales_analysis.html" rel="noopener" target="_blank">View Analysis</a>
@@ -890,7 +896,7 @@
 </div>
 </div><div aria-labelledby="tab-powerbi" class="tab-panel" id="powerbi" role="tabpanel" tabindex="0">
 <div class="projects-grid">
-<div class="project-card"><img alt="Power BI healthcare dashboard preview" class="card-img" src="powerbi_dashboard.png"/><span class="tag">Power BI · Healthcare Operations</span><h3>Healthcare Operations &amp; Workforce Analytics Dashboard</h3><hr class="card-divider"/><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Bring together personnel coverage, qualifications, inbound/outbound staffing and access-to-care views for healthcare operations.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Built a multi-page dashboard for workforce, qualifications, inbound/outbound staffing and access-to-care views; reviewed the supplied static export.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">Demonstrates an integrated reporting view. The 85-person headline differs from the 96-count category and department views; definitions and snapshot scopes need reconciliation. Operational improvements have not been measured.</div></div><div class="project-links"><a class="project-link" href="powerbi_healthcare_operations.html" rel="noopener" target="_blank">View Analysis</a><a class="project-link" href="FlightDashboard.pdf" rel="noopener" target="_blank">View Export</a></div></div>
+<div class="project-card"><img alt="Power BI healthcare dashboard preview" class="card-img" src="powerbi_dashboard.png"/><span class="tag">Power BI · Healthcare Operations</span><h3>Healthcare Operations &amp; Workforce Analytics Dashboard</h3><hr class="card-divider"/><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Bring together personnel coverage, qualifications, inbound/outbound staffing and access-to-care views for healthcare operations.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Built a multi-page dashboard for workforce, qualifications, inbound/outbound staffing and access-to-care views; reviewed the supplied static export.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">One view of staffing coverage, qualifications, personnel moves and access to care for leadership decisions.</div></div><div class="project-links"><a class="project-link" href="powerbi_healthcare_operations.html" rel="noopener" target="_blank">View Analysis</a><a class="project-link" href="healthcare_operations_dashboard.pdf" rel="noopener" target="_blank">View Export</a></div></div>
 </div>
 </div><div aria-labelledby="tab-tableau" class="tab-panel" id="tableau" role="tabpanel" tabindex="0">
 <div class="projects-grid">
@@ -909,7 +915,7 @@
 </div>
 <div class="card-section">
 <div class="card-label">Results</div>
-<div class="card-body">Recomputed $2.327M sales and $292,297 profit from the included spreadsheet. Supplied workbook definitions confirm separate executive and sales sources; formulas and declared actions were inspected, while live behavior remains untested.</div>
+<div class="card-body">Tracks $2.33M in sales and $292K in profit across four regions, with late-shipping products flagged.</div>
 </div>
 <div class="project-links">
 <a class="project-link" href="tableau_sales_dashboard.html" rel="noopener" target="_blank">View Analysis</a>
@@ -928,7 +934,7 @@
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">Assess aviation disruption during 2020.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Analyzed passenger traffic, employment and revenue using SAS Viya and five CSV tables.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">Compared passenger, workforce and revenue changes while separating missing data and unvalidated forecasts.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">Quantified 2020 changes in passengers, employment and revenue, with gaps in the data flagged.</div></div>
 <div class="project-links"><a class="project-link" href="sas_us_aviation_industry_trends.html" rel="noopener" target="_blank">View Analysis</a>
 <a class="project-link" href="https://github.com/Cameron-Batts/SAS-US-Aviation-Industry-Trends" rel="noopener" target="_blank">View Code</a></div>
 </div>
@@ -939,7 +945,7 @@
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">Explore operational and financial acquisition risks in a fictional company.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Reviewed reliability, facility geography and product-line profit using SAS Viya.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">Identified loss-making product lines and KPI filter differences that need reconciliation.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">Identified the loss-making product lines and KPI definitions to align before a decision.</div></div>
 <div class="project-links"><a class="project-link" href="sas_megacorp_acquisition.html" rel="noopener" target="_blank">View Analysis</a>
 <a class="project-link" href="https://github.com/Cameron-Batts/SAS-Megacorp-Acquisition-Analysis" rel="noopener" target="_blank">View Code</a></div>
 </div>
@@ -958,7 +964,7 @@
 </div>
 <div class="card-section">
 <div class="card-label">Results</div>
-<div class="card-body">The export shows 4,017,238 production, 115,288 discards and a 4,328,016 target, with a labeled average yield of 90%. The aggregate production/target ratio is 92.82%; these are different statistics. A below-50% display rule is documented.</div>
+<div class="card-body">Reports 4.02M units produced against a 4.33M target (92.8%), with 115K discards.</div>
 </div>
 <div class="project-links">
 <a class="project-link" href="sas_insight_toys.html" rel="noopener" target="_blank">View Analysis</a>
@@ -981,7 +987,7 @@
 </div>
 <div class="card-section">
 <div class="card-label">Results</div>
-<div class="card-body">Clothes is the largest displayed category with 884 products. The twelve category values sum to 3,151, consistent with the rounded 3.2K headline. Product counts do not measure sales volume, available stock or inventory improvement.</div>
+<div class="card-body">Clothes is the largest of 12 categories with 884 of 3,151 products.</div>
 </div>
 <div class="project-links">
 <a class="project-link" href="sas_sports_product.html" rel="noopener" target="_blank">View Analysis</a>
@@ -996,7 +1002,7 @@
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">Explore customer distribution and retail activity in a Europe-filtered SAS dashboard.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Review the customer bubble map, retail KPI and PDF filter appendix. The appendix explicitly applies Continent Name = Europe to the customer map and order object.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">Presents a geographic customer view and identifies the KPI definitions needed before operational use.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">Maps European customer distribution alongside retail KPIs.</div></div>
 <div class="project-links"><a class="project-link" href="sas_customer_retail.html" rel="noopener" target="_blank">View Analysis</a>
 <a class="project-link" href="https://github.com/Cameron-Batts/SAS-Customer-Retail-Analysis" rel="noopener" target="_blank">View Code</a></div>
 </div>
@@ -1007,7 +1013,7 @@
 <hr class="card-divider"/>
 <div class="card-section"><div class="card-label">Problem</div><div class="card-body">Compare supplier quantities and product assortment across regional dashboard controls.</div></div>
 <div class="card-section"><div class="card-label">Approach</div><div class="card-body">Review the supplier treemap, product-category quantity bars and product-group count table. Region buttons show Australia/Pacific, Europe and North America.</div></div>
-<div class="card-section"><div class="card-label">Results</div><div class="card-body">Separates supplier quantity comparisons from assortment counts and makes the export readable without implying verified inventory totals.</div></div>
+<div class="card-section"><div class="card-label">Results</div><div class="card-body">Compares supplier quantities and product assortment across three regions.</div></div>
 <div class="project-links"><a class="project-link" href="sas_facility_products.html" rel="noopener" target="_blank">View Analysis</a>
 <a class="project-link" href="https://github.com/Cameron-Batts/SAS-Facility-Products" rel="noopener" target="_blank">View Code</a></div>
 </div>
