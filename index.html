@@ -431,6 +431,31 @@
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 </style>
+<style>
+/* Recruiter-focused responsive layout */
+.section { width: min(92%, 1440px); max-width: none; padding: 3rem 0; }
+.hero { grid-template-columns: clamp(180px, 20vw, 300px) minmax(0,1fr); padding: 4rem max(4vw, calc((100% - 1440px)/2)); gap: clamp(2rem,5vw,5rem); }
+.hero-photo { width:100%; height:auto; aspect-ratio:1; }
+.hero-text p { max-width: 85ch; font-size:1rem; }
+.hero-text .subtitle { color:var(--teal-300); font-size:1.15rem; }
+.hero-stats { max-width:none; }
+.hero-stats li { padding:1rem; }
+.btn-primary { color:var(--slate); }
+.btn-primary:hover { color:white; }
+.cred-grid,.skill-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.skill-group { background:var(--offwhite); border:1px solid var(--gray-100); border-radius:var(--radius); padding:1.25rem; text-align:left; }
+.skill-group h3 { font-size:1rem; color:var(--slate); }
+.skill-group .skills-row { margin-top:.6rem; }
+.projects-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.projects-grid > .project-card:last-child:nth-child(3n+1) { grid-column:1/-1; }
+.project-card .card-label { color:#80651f; }
+#contact { text-align:center; }
+.contact-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+.contact-item { flex-direction:column; justify-content:center; padding:1.25rem .5rem; border:1px solid var(--gray-100); border-radius:var(--radius); background:var(--offwhite); overflow-wrap:anywhere; }
+footer { margin-top:0; color:var(--gray-300); }
+@media(max-width:900px) { .hero { grid-template-columns:1fr; padding:3rem 4vw; gap:1.5rem; } .hero-photo { width:150px; } .hero-text p { margin-inline:auto; } .cred-grid,.skill-grid,.projects-grid,.contact-row { grid-template-columns:repeat(2,minmax(0,1fr)); } .projects-grid > .project-card:last-child:nth-child(3n+1) { grid-column:auto; } .projects-grid > .project-card:last-child:nth-child(odd) { grid-column:1/-1; } }
+@media(max-width:600px) { .section { padding:2rem 0; } .hero { padding:2.5rem 4vw; } .cred-grid,.skill-grid,.projects-grid,.contact-row { grid-template-columns:1fr; } .hero-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+</style>
 </head>
 <body>
 <!-- NAV -->
@@ -449,11 +474,11 @@
 <!-- HERO -->
 <section class="hero">
 <img alt="Cameron Batts" class="hero-photo" src="headshot.jpg"/>
-<div class="hero-text"><h1>Cameron Batts</h1><p class="subtitle">Healthcare Operations &amp; Data Analytics</p><ul class="hero-stats" aria-label="Career highlights"><li><strong>15+ yrs</strong><span>healthcare operations</span></li><li><strong>120</strong><span>staff across 9 departments</span></li><li><strong>$44M</strong><span>budget managed</span></li><li><strong>$1.1M</strong><span>in savings delivered</span></li></ul><p>I build dashboards and analyses that help leaders staff, budget and run healthcare operations. I replaced manual reporting at a military medical center with Power BI dashboards that pull from multiple data sources.</p><p>I work in Power BI, Tableau, SQL, Python, R and SAS Viya. I use AI tools to help write code and review and validate the results myself.</p><p>Open to data analyst, business intelligence and healthcare operations roles.</p><div class="hero-ctas">
+<div class="hero-text"><h1>Cameron Batts</h1><p class="subtitle">Data Analytics | Business Intelligence | Healthcare Operations</p><ul class="hero-stats" aria-label="Career highlights"><li><strong>15+ yrs</strong><span>healthcare operations</span></li><li><strong>120</strong><span>staff across 9 departments</span></li><li><strong>$44M</strong><span>budget managed</span></li><li><strong>$1.1M</strong><span>in savings delivered</span></li></ul><p>I build dashboards and analyses that help leaders staff, budget and run healthcare operations. I replaced manual reporting at a military medical center with Power BI dashboards that pull from multiple data sources.</p><p>I work in Power BI, Tableau, SQL, Python, R and SAS Viya. </p><p>Open to Data Analyst, Business Analyst, Business Intelligence Analyst and healthcare operations roles.</p><div class="hero-ctas">
 <a class="btn btn-primary" href="#featured">View Featured Projects</a>
 <a class="btn btn-outline" href="Cameron_Batts_Resume_PDF.pdf" rel="noopener" target="_blank">Resume</a>
 </div></div>
-</section><section aria-label="Credentials" class="section"><h2 class="section-title">Credentials</h2><p>PMP  ·  SAS Visual Analytics Certified  ·  MSQM Duke Fuqua  ·  MBA Illinois Gies  · BA Health Care Administration Ashford University · Active Duty USAF</p></section>
+</section><section aria-label="Credentials" class="section"><h2 class="section-title">Education &amp; Professional Credentials</h2><div class="cred-grid"><div class="cred-card"><div class="cred-type">Certification</div><div class="cred-name">PMP</div><div class="cred-school">Project Management Professional</div></div><div class="cred-card"><div class="cred-type">Certification</div><div class="cred-name">SAS Visual Analytics</div><div class="cred-school">Certified</div></div><div class="cred-card"><div class="cred-type">Education</div><div class="cred-name">MSQM</div><div class="cred-school">Duke Fuqua</div></div><div class="cred-card"><div class="cred-type">Education</div><div class="cred-name">MBA</div><div class="cred-school">Illinois Gies</div></div><div class="cred-card"><div class="cred-type">Education</div><div class="cred-name">BA Health Care Administration</div><div class="cred-school">Ashford University</div></div><div class="cred-card"><div class="cred-type">Military service</div><div class="cred-name">Active Duty USAF</div><div class="cred-school"></div></div></div></section>
 <!-- SKILLS -->
 <section style="background: #fff; border-top: 1px solid var(--gray-100); padding: 1.5rem 0;">
 <div class="section" style="text-align: center;">
@@ -461,17 +486,7 @@
 <p style="color: var(--text-muted); font-size: .9rem; max-width: 680px; margin: 0 auto 1.25rem;">
       Tools used to clean, analyze, and visualize data to support decision making across operations and healthcare environments.
     </p>
-<div class="skills-row" style="justify-content: center;">
-<span class="skill-pill">Power BI</span>
-<span class="skill-pill">Tableau</span>
-<span class="skill-pill">Python</span>
-<span class="skill-pill">R</span>
-<span class="skill-pill">SQL</span>
-<span class="skill-pill">SAS Viya</span>
-<span class="skill-pill">Excel</span>
-<span class="skill-pill">Machine Learning</span>
-<span class="skill-pill">Data Visualization</span>
-</div>
+<div class="skill-grid"><div class="skill-group"><h3>Business Intelligence</h3><div class="skills-row"><span class="skill-pill">Power BI</span><span class="skill-pill">Tableau</span><span class="skill-pill">SAS Viya</span><span class="skill-pill">Data Visualization</span></div></div><div class="skill-group"><h3>Databases &amp; SQL</h3><div class="skills-row"><span class="skill-pill">SQL</span><span class="skill-pill">SQLite</span><span class="skill-pill">CTEs</span><span class="skill-pill">Window Functions</span></div></div><div class="skill-group"><h3>Programming &amp; Analytics</h3><div class="skills-row"><span class="skill-pill">Python</span><span class="skill-pill">R</span><span class="skill-pill">pandas</span><span class="skill-pill">Exploratory Data Analysis</span></div></div><div class="skill-group"><h3>Statistical &amp; Machine Learning</h3><div class="skills-row"><span class="skill-pill">Machine Learning</span><span class="skill-pill">Regression</span><span class="skill-pill">Classification</span><span class="skill-pill">Clustering</span><span class="skill-pill">PCA</span></div></div><div class="skill-group"><h3>Business &amp; Reporting</h3><div class="skills-row"><span class="skill-pill">Excel</span><span class="skill-pill">Dashboard Development</span><span class="skill-pill">Data Cleaning</span></div></div><div class="skill-group"><h3>Professional Development</h3><div class="skills-row"><span class="skill-pill">Snowflake — hands-on learning</span></div></div></div>
 </div>
 </section>
 <!-- FEATURED PROJECT -->
@@ -996,8 +1011,8 @@
 <!-- CONTACT -->
 <section id="contact" style="background: #fff; border-top: 1px solid var(--gray-100);">
 <div class="section">
-<h2 class="section-title">Connect</h2>
-<p style="color: var(--text-muted); font-size: .9rem; margin-bottom: 1.5rem;">Let’s connect about data analytics, business intelligence, technology, and opportunities to collaborate.</p>
+<h2 class="section-title">Let’s Connect</h2>
+<p style="color: var(--text-muted); font-size: .9rem; margin-bottom: 1.5rem;">Open to Data Analyst, Business Analyst and Business Intelligence Analyst opportunities.</p>
 <div class="contact-row">
 <a class="contact-item" href="mailto:cameron.batts1@gmail.com">
 <div class="contact-icon">✉</div>
@@ -1011,6 +1026,7 @@
 <div class="contact-icon">⌥</div>
         GitHub
       </a>
+<a class="contact-item" href="Cameron_Batts_Resume_PDF.pdf" rel="noopener" target="_blank"><div class="contact-icon" aria-hidden="true">CV</div>View Résumé</a>
 </div>
 </div>
 </section>
