@@ -1,0 +1,288 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Financial Sentiment with BERT | Cameron Batts</title><style>body{margin:0;background:#f7f8fa;color:#152540;font:16px/1.65 system-ui}main{max-width:950px;margin:auto;padding:32px 24px}h1{font:bold 2.4rem Georgia}h2{border-bottom:2px solid #e8c97a;margin-top:36px}pre{padding:18px;background:white;border-left:3px solid #c9a84c;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}details{margin:16px 0}summary{cursor:pointer}p{overflow-wrap:anywhere}a{color:#1a3560}</style></head><body><main><a href="https://cameron-batts.github.io/">← Portfolio</a><h1>Financial Sentiment Classification with BERT Fine-Tuning</h1><p><strong>Cameron Batts</strong></p><p>Python · NLP · Transformers · PyTorch · BERT · FinBERT · scikit-learn</p><h2>Overview</h2><p>Compare bag-of-words classifiers, an off-the-shelf sentiment checkpoint, head-only BERT adaptation and full BERT fine-tuning on financial-news sentiment. Inspect an external FinBERT model separately because its training data may overlap the evaluation corpus.</p><h2>Business context</h2><p>Classifying financial text can help prioritize news for review. Model selection should account for minority-class recall, domain adaptation, compute cost and evaluation independence. This experiment does not measure investment returns or deployed business impact.</p><h2>Data and attribution</h2><p>The supplied Financial PhraseBank-style CSV contains 4,846 labeled sentences. Source: Malo et al. (2014), *Good debt or bad debt: Detecting semantic orientations in economic texts*, https://doi.org/10.1002/asi.23062 . A 50% random sample yields 2,423 sentences. Raw text and saved person-name examples are omitted from this package. Place a permitted copy of <code>all-data.csv</code> under <code>data/</code> before running.</p><h2>MPS rerun evidence — October 22, 2026</h2><p>The user-supplied MPS export records ten completed epochs for head-only adaptation and full fine-tuning on the original 485-example test split. Fine-tuned BERT reached 0.8412 accuracy, 0.8199 macro F1 and 0.8439 weighted F1, compared with historical rounded values 0.87, 0.84 and 0.87. The rerun improves accuracy by 8.04 percentage points over logistic regression. Validation loss selected epoch 1 for the full model (0.3956); later validation losses increased as training loss fell, indicating overfitting. Head-only adaptation selected epoch 10. Aggregate arithmetic, dataset hash, checkpoint revisions, baseline reports and logged checkpoint selection were checked. Raw predictions, model weights and the executed notebook were not supplied, so the training was not independently replayed here. Two unique test sentences also occur in training, and external FinBERT may have seen the evaluation corpus.</p><p>Historical rounded comparisons remain in reports/model_comparison.csv. Supplied rerun metrics are stored separately in reports/gpu_rerun_metrics.json.</p><details><summary>Python code</summary><pre>from pathlib import Path
+import numpy as np
+import pandas as pd
+from sklearn.metrics import classification_report
+from sklearn import naive_bayes
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.feature_extraction.text import CountVectorizer
+
+root = Path.cwd().parent if Path.cwd().name == &#x27;notebooks&#x27; else Path.cwd()
+news_df = pd.read_csv(root / &#x27;data&#x27; / &#x27;all-data.csv&#x27;, names=[&#x27;sentiment&#x27;, &#x27;content&#x27;], encoding=&#x27;latin-1&#x27;)
+news_df = news_df.sample(frac=0.5, random_state=41)
+print(news_df[&#x27;sentiment&#x27;].value_counts())
+</pre></details><h2>Train, validation and test split</h2><p>Use the original random_state=41 split: 1,453 training, 485 validation and 485 test sentences. The split is not stratified and does not deduplicate related sentences. Test support is 51 negative, 297 neutral and 137 positive. A neutral-only prediction would therefore have about 61.2% accuracy, making class-level and macro metrics essential.</p><details><summary>Python code</summary><pre>
+X = news_df[&quot;content&quot;]
+y = news_df[&quot;sentiment&quot;]
+
+# First split: 60% train, 40% temp
+X_train, X_temp, y_train, y_temp = train_test_split(X, y, test_size=0.4, random_state=41)
+
+# Second split: cut the 40% temp in half, so 20% validation and 20% test
+X_val, X_test, y_val, y_test = train_test_split(X_temp, y_temp, test_size=0.5, random_state=41)
+
+print(&quot;Train size:&quot;, len(X_train))
+print(&quot;Validation size:&quot;, len(X_val))
+print(&quot;Test size:&quot;, len(X_test))
+</pre></details><h2>Bag-of-words benchmarks</h2><p>Fit unigram/bigram vocabulary only on training data, with English stopword removal. Evaluate Naive Bayes and logistic regression on the same test set.</p><details><summary>Python code</summary><pre>from sklearn.feature_extraction.text import CountVectorizer
+
+vectorizer = CountVectorizer(ngram_range=(1, 2), stop_words=&#x27;english&#x27;)
+X_train_vectors = vectorizer.fit_transform(X_train)
+X_test_vectors = vectorizer.transform(X_test)</pre></details><details><summary>Python code</summary><pre>model_nb = naive_bayes.MultinomialNB()
+model_nb.fit(X_train_vectors, y_train)</pre></details><details><summary>Python code</summary><pre>
+y_pred_nb = model_nb.predict(X_test_vectors)
+print(classification_report(y_test, y_pred_nb, zero_division=0.0))</pre></details><pre>User-supplied MPS export; formatted from aggregate metrics, not executed in this session.
+              precision    recall  f1-score   support
+
+    negative       0.57      0.49      0.53        51
+     neutral       0.80      0.88      0.84       297
+    positive       0.67      0.55      0.61       137
+
+Accuracy: 0.7464
+Macro F1: 0.6565
+Weighted F1: 0.7385
+</pre><details><summary>Python code</summary><pre>model_lr = LogisticRegression()
+model_lr.fit(X_train_vectors, y_train)</pre></details><details><summary>Python code</summary><pre>y_pred_lr = model_lr.predict(X_test_vectors)
+print(classification_report(y_test, y_pred_lr, zero_division=0.0))</pre></details><pre>User-supplied MPS export; formatted from aggregate metrics, not executed in this session.
+              precision    recall  f1-score   support
+
+    negative       0.65      0.39      0.49        51
+     neutral       0.76      0.97      0.85       297
+    positive       0.81      0.45      0.58       137
+
+Accuracy: 0.7608
+Macro F1: 0.6396
+Weighted F1: 0.7365
+</pre><h2>Off-the-shelf sentiment checkpoint</h2><p>Load the checkpoint identifier used in the original analysis. It is a customer-comment sentiment model rather than a financial-domain model. Inference requires downloading model weights. Keep evaluation text local except for model downloads.</p><details><summary>Python code</summary><pre>import torch
+from transformers import pipeline, AutoConfig, set_seed
+set_seed(42)
+if torch.backends.mps.is_available():
+    device = &#x27;mps&#x27;
+elif torch.cuda.is_available():
+    device = &#x27;cuda&#x27;
+else:
+    device = &#x27;cpu&#x27;
+bert_path = &#x27;MarieAngeA13/Sentiment-Analysis-BERT&#x27;
+bert_revision = &#x27;938fb4267e118e6f892d9825253fd28893d95966&#x27;
+finbert_revision = &#x27;0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031&#x27;
+REQUIRE_ACCELERATOR = globals().get(&#x27;REQUIRE_ACCELERATOR&#x27;, True)
+if REQUIRE_ACCELERATOR and device == &#x27;cpu&#x27;:
+    raise RuntimeError(&#x27;Select a GPU runtime or use a Mac with MPS before BERT execution. Baselines can run on CPU.&#x27;)
+checkpoint_config = AutoConfig.from_pretrained(bert_path, revision=bert_revision)
+assert {int(k): v.lower() for k, v in checkpoint_config.id2label.items()} == {0:&#x27;negative&#x27;, 1:&#x27;neutral&#x27;, 2:&#x27;positive&#x27;}
+print(&#x27;Device:&#x27;, device, &#x27;Checkpoint revision:&#x27;, bert_revision)
+bert = pipeline(model=bert_path, device=device, revision=bert_revision)
+</pre></details><details><summary>Python code</summary><pre>y_pred_bert = [pred[&quot;label&quot;] for pred in bert(X_test.to_list())]
+print(classification_report(y_test, y_pred_bert, zero_division=0.0))</pre></details><pre>User-supplied MPS export; formatted from aggregate metrics, not executed in this session.
+              precision    recall  f1-score   support
+
+    negative       0.53      0.39      0.45        51
+     neutral       0.68      0.90      0.77       297
+    positive       0.57      0.21      0.31       137
+
+Accuracy: 0.6536
+Macro F1: 0.5105
+Weighted F1: 0.6080
+</pre><h2>Prepare supervised BERT adaptation</h2><p>Map negative, neutral and positive to 0, 1 and 2; tokenize each split and wrap tensors in a PyTorch dataset. Before reproducing, inspect the checkpoint label mapping: overriding label metadata does not itself reorder pretrained classifier weights. Verify the original checkpoint head semantics against this explicit mapping, especially for the frozen-base comparison.</p><details><summary>Python code</summary><pre>from torch.utils.data import Dataset
+from transformers import AutoModelForSequenceClassification, AutoTokenizer, Trainer, TrainingArguments
+
+bert_path = &quot;MarieAngeA13/Sentiment-Analysis-BERT&quot;
+bert_tokenizer = AutoTokenizer.from_pretrained(bert_path, revision=bert_revision)
+</pre></details><details><summary>Python code</summary><pre>sentiment2int = {&quot;negative&quot;: 0, &quot;neutral&quot;: 1, &quot;positive&quot;: 2}
+int2sentiment = {value: key for key, value in sentiment2int.items()}</pre></details><details><summary>Python code</summary><pre>def tokenize_and_tensorize(text, labels, tokenizer, label_mapping):
+    encodings = tokenizer(
+        text.tolist(),
+        padding=True,
+        truncation=True,
+        return_tensors=&quot;pt&quot;
+    )
+    label_tensor = torch.tensor(labels.map(label_mapping).tolist(), dtype=torch.long)
+    return encodings, label_tensor
+
+
+train_encodings, y_train_tensor = tokenize_and_tensorize(
+    X_train, y_train, bert_tokenizer, sentiment2int
+)
+val_encodings, y_val_tensor = tokenize_and_tensorize(
+    X_val, y_val, bert_tokenizer, sentiment2int
+)
+test_encodings, y_test_tensor = tokenize_and_tensorize(
+    X_test, y_test, bert_tokenizer, sentiment2int
+)
+</pre></details><details><summary>Python code</summary><pre>class FinancialNewsDataset(Dataset):
+    def __init__(self, encodings, labels):
+        self.encodings = encodings
+        self.labels = labels
+
+    def __getitem__(self, index):
+        item = {name: values[index] for name, values in self.encodings.items()}
+        item[&quot;labels&quot;] = self.labels[index]
+        return item
+
+    def __len__(self):
+        return len(self.labels)
+
+
+train_dataset = FinancialNewsDataset(train_encodings, y_train_tensor)
+val_dataset = FinancialNewsDataset(val_encodings, y_val_tensor)
+test_dataset = FinancialNewsDataset(test_encodings, y_test_tensor)
+</pre></details><h2>Head-only adaptation</h2><p>Freeze the BERT base and train its classification head for ten epochs, with batch size 32. Evaluate and save each epoch. With no custom selection metric provided, best-checkpoint loading uses validation loss rather than test scores or macro F1. This selects among saved checkpoints; it does not guarantee absence of overfitting.</p><details><summary>Python code</summary><pre>model_frozen = AutoModelForSequenceClassification.from_pretrained(
+    bert_path,
+    revision=bert_revision,
+    num_labels=3,
+    id2label=int2sentiment,
+    label2id=sentiment2int,
+    ignore_mismatched_sizes=True,
+    attn_implementation=&quot;eager&quot;
+)
+
+# Freeze the BERT base model so only the classification head trains
+for param in model_frozen.bert.parameters():
+    param.requires_grad = False
+
+training_args_frozen = TrainingArguments(
+    output_dir=&quot;./results_frozen&quot;,
+    num_train_epochs=10,
+    per_device_train_batch_size=32,
+    per_device_eval_batch_size=32,
+    eval_strategy=&quot;epoch&quot;,
+    save_strategy=&quot;epoch&quot;,
+    load_best_model_at_end=True,
+    logging_strategy=&quot;epoch&quot;,
+    report_to=&quot;none&quot;,
+    seed=42,
+    data_seed=42,
+    metric_for_best_model=&quot;eval_loss&quot;,
+    greater_is_better=False,
+    save_total_limit=2,
+    dataloader_pin_memory=(device == &quot;cuda&quot;)
+)
+
+trainer_frozen = Trainer(
+    model=model_frozen,
+    args=training_args_frozen,
+    train_dataset=train_dataset,
+    eval_dataset=val_dataset
+)</pre></details><details><summary>Python code</summary><pre>trainer_frozen.train()
+
+pred_output_frozen = trainer_frozen.predict(test_dataset)
+y_pred_frozen = np.argmax(pred_output_frozen.predictions, axis=1)
+
+print(classification_report(
+    y_test_tensor.numpy(),
+    y_pred_frozen,
+    labels=list(int2sentiment.keys()),
+    target_names=list(int2sentiment.values()),
+    zero_division=0.0
+))</pre></details><pre>User-supplied MPS export; formatted from aggregate metrics, not executed in this session.
+              precision    recall  f1-score   support
+
+    negative       0.52      0.59      0.55        51
+     neutral       0.75      0.82      0.78       297
+    positive       0.59      0.43      0.50       137
+
+Accuracy: 0.6866
+Macro F1: 0.6101
+Weighted F1: 0.6774
+</pre><h2>Full model fine-tuning</h2><p>Initialize a separate copy and leave all parameters trainable. Use the same epoch count, batch size, validation evaluation and checkpoint selection procedure. GPU acceleration is recommended; checkpoint saving can use substantial disk space.</p><details><summary>Python code</summary><pre>
+model_unfrozen = AutoModelForSequenceClassification.from_pretrained(
+    bert_path,
+    revision=bert_revision,
+    num_labels=3,
+    id2label=int2sentiment,
+    label2id=sentiment2int,
+    ignore_mismatched_sizes=True,
+    attn_implementation=&quot;eager&quot;
+)
+
+training_args_unfrozen = TrainingArguments(
+    output_dir=&quot;./results_unfrozen&quot;,
+    num_train_epochs=10,
+    per_device_train_batch_size=32,
+    per_device_eval_batch_size=32,
+    eval_strategy=&quot;epoch&quot;,
+    save_strategy=&quot;epoch&quot;,
+    load_best_model_at_end=True,
+    logging_strategy=&quot;epoch&quot;,
+    report_to=&quot;none&quot;,
+    seed=42,
+    data_seed=42,
+    metric_for_best_model=&quot;eval_loss&quot;,
+    greater_is_better=False,
+    save_total_limit=2,
+    dataloader_pin_memory=(device == &quot;cuda&quot;)
+)
+
+trainer_unfrozen = Trainer(
+    model=model_unfrozen,
+    args=training_args_unfrozen,
+    train_dataset=train_dataset,
+    eval_dataset=val_dataset
+)</pre></details><details><summary>Python code</summary><pre>
+trainer_unfrozen.train()
+
+pred_output_unfrozen = trainer_unfrozen.predict(test_dataset)
+y_pred_unfrozen = np.argmax(pred_output_unfrozen.predictions, axis=1)
+
+print(classification_report(
+    y_test_tensor.numpy(),
+    y_pred_unfrozen,
+    labels=list(int2sentiment.keys()),
+    target_names=list(int2sentiment.values()),
+    zero_division=0.0
+))</pre></details><pre>User-supplied MPS export; formatted from aggregate metrics, not executed in this session.
+              precision    recall  f1-score   support
+
+    negative       0.76      0.82      0.79        51
+     neutral       0.93      0.84      0.88       297
+    positive       0.73      0.86      0.79       137
+
+Accuracy: 0.8412
+Macro F1: 0.8199
+Weighted F1: 0.8439
+</pre><h2>Main rerun findings</h2><p>The user-supplied MPS export records ten completed epochs for head-only adaptation and full fine-tuning on the original 485-example test split. Fine-tuned BERT reached 0.8412 accuracy, 0.8199 macro F1 and 0.8439 weighted F1, compared with historical rounded values 0.87, 0.84 and 0.87. The rerun improves accuracy by 8.04 percentage points over logistic regression. Validation loss selected epoch 1 for the full model (0.3956); later validation losses increased as training loss fell, indicating overfitting. Head-only adaptation selected epoch 10. Aggregate arithmetic, dataset hash, checkpoint revisions, baseline reports and logged checkpoint selection were checked. Raw predictions, model weights and the executed notebook were not supplied, so the training was not independently replayed here. Two unique test sentences also occur in training, and external FinBERT may have seen the evaluation corpus.</p><h2>External FinBERT: possible corpus overlap</h2><p>The supplied MPS export reports 0.8907 accuracy, 0.8778 macro F1 and 0.8924 weighted F1. Financial PhraseBank may overlap the checkpoint training corpus, so these metrics are not independent evidence of generalization. Exact overlap was not audited.</p><details><summary>Python code</summary><pre>finbert = pipeline(model=&quot;ProsusAI/finbert&quot;, device=device, revision=finbert_revision)
+
+
+y_pred_finbert = [pred[&quot;label&quot;] for pred in finbert(X_test.to_list())]
+print(classification_report(y_test, y_pred_finbert, zero_division=0.0))
+</pre></details><pre>User-supplied MPS export; formatted from aggregate metrics, not executed in this session.
+              precision    recall  f1-score   support
+
+    negative       0.80      0.94      0.86        51
+     neutral       0.96      0.87      0.92       297
+    positive       0.80      0.91      0.85       137
+
+Accuracy: 0.8907
+Macro F1: 0.8778
+Weighted F1: 0.8924
+</pre><h2>Reproducibility and limitations</h2><p>- User-supplied MPS metrics and training logs were checked for aggregate consistency; the full training was not independently replayed here.
+- Both training runs logged ten epochs. Best validation loss selected full-model epoch 1 and frozen-model epoch 10. Later full-model epochs showed overfitting.
+- The split is small and non-stratified. Two unique test sentences also occur in training; no temporal holdout or confidence interval was evaluated.
+- Fixed checkpoint revisions and seed 42 are recorded. Device and package differences were not isolated experimentally.
+- External FinBERT may have prior exposure to evaluation sentences.
+- Raw predictions and model weights are not bundled.</p><h2>Author</h2><p>Cameron Batts</p><details><summary>Python code</summary><pre># Run after all experiments finish. Exports aggregate metrics, not source sentences.
+import json, hashlib, platform
+from importlib.metadata import version
+model_reports = {
+    &#x27;Naive Bayes&#x27;: classification_report(y_test, y_pred_nb, output_dict=True, zero_division=0),
+    &#x27;Logistic regression&#x27;: classification_report(y_test, y_pred_lr, output_dict=True, zero_division=0),
+    &#x27;Off-the-shelf BERT&#x27;: classification_report(y_test, y_pred_bert, output_dict=True, zero_division=0),
+    &#x27;Frozen BERT&#x27;: classification_report(y_test_tensor.numpy(), y_pred_frozen, labels=[0,1,2], target_names=[&#x27;negative&#x27;,&#x27;neutral&#x27;,&#x27;positive&#x27;], output_dict=True, zero_division=0),
+    &#x27;Fine-tuned BERT&#x27;: classification_report(y_test_tensor.numpy(), y_pred_unfrozen, labels=[0,1,2], target_names=[&#x27;negative&#x27;,&#x27;neutral&#x27;,&#x27;positive&#x27;], output_dict=True, zero_division=0),
+    &#x27;External FinBERT (possible training overlap)&#x27;: classification_report(y_test, y_pred_finbert, output_dict=True, zero_division=0),
+}
+record = {
+    &#x27;python&#x27;: platform.python_version(), &#x27;device&#x27;: device,
+    &#x27;versions&#x27;: {p: version(p) for p in [&#x27;numpy&#x27;,&#x27;pandas&#x27;,&#x27;scikit-learn&#x27;,&#x27;torch&#x27;,&#x27;transformers&#x27;,&#x27;accelerate&#x27;]},
+    &#x27;seed&#x27;: 42, &#x27;split_seed&#x27;: 41, &#x27;bert_revision&#x27;: bert_revision, &#x27;finbert_revision&#x27;: finbert_revision,
+    &#x27;dataset_sha256&#x27;: hashlib.sha256((root/&#x27;data/all-data.csv&#x27;).read_bytes()).hexdigest(),
+    &#x27;test_rows&#x27;: len(y_test), &#x27;models&#x27;: model_reports,
+    &#x27;best_validation_checkpoints&#x27;: {&#x27;frozen&#x27;: trainer_frozen.state.best_model_checkpoint, &#x27;full&#x27;: trainer_unfrozen.state.best_model_checkpoint},
+    &#x27;training_logs&#x27;: {&#x27;frozen&#x27;: trainer_frozen.state.log_history, &#x27;full&#x27;: trainer_unfrozen.state.log_history},
+    &#x27;limitations&#x27;: &#x27;Single original split; duplicate texts retained; external FinBERT may have prior exposure to Financial PhraseBank.&#x27;,
+}
+destination = root/&#x27;reports/gpu_rerun_metrics.json&#x27;
+destination.parent.mkdir(parents=True, exist_ok=True)
+destination.write_text(json.dumps(record, indent=2) + &#x27;\n&#x27;)
+print(&#x27;Saved aggregate metrics to:&#x27;, destination)
+</pre></details></main></body></html>

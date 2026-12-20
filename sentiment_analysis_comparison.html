@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentiment Analysis Comparison for Decision Support | Cameron Batts</title><style>body{margin:0;background:#f7f8fa;color:#152540;font:16px/1.7 system-ui}main{max-width:900px;margin:auto;padding:40px 24px}h1{font-family:Georgia,serif;font-size:2.4rem}h2{margin-top:40px;border-bottom:2px solid #e8c97a}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:#e8eaed;border-radius:8px;font-size:13px}.output{background:#fff;border-left:4px solid #c9a84c}details{margin:16px 0}summary{cursor:pointer;color:#1a3560}p{overflow-wrap:anywhere}</style><style>img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%;margin:20px 0}th,td{padding:8px;border-bottom:1px solid #ccd3dc;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#fff}a{color:#1a3560}figure{margin:24px 0}</style></head><body><main><a href="https://cameron-batts.github.io/">← Portfolio</a><h1>Sentiment Analysis Comparison for Decision Support</h1>
+<p><strong>Author:</strong> Cameron Batts<br />
+<strong>Tools:</strong> Python · pandas · scikit-learn · NLTK · TextBlob</p>
+<h2>Validation update - October 22, 2026</h2>
+<p>The full 14-cell workflow reproduced 20,000 sample tweets, mean length 121.5088 characters and 20,770 vocabulary terms. Emoticon matching found 482 positive and 14 negative matches: 496 unique tweets and 0 in both categories. The controlled sentence change moved Naive Bayes positive probability from 0.2220 to 0.9044. No labeled holdout or healthcare outcome evaluation was performed.</p>
+<p><a href="https://github.com/Cameron-Batts/Sentiment-Analysis-Comparison/blob/main/reports/validation_results.json">Aggregate validation record</a>. <a href="https://github.com/Cameron-Batts/Sentiment-Analysis-Comparison/blob/main/validation/rerun_analysis.py">Repeatable validation script</a>. Run <code>python validation/rerun_analysis.py</code> from the project root. Install <code>requirements-validation.txt</code> first; source CSVs stay local.</p>
+<h2>Business Problem</h2>
+<p>Text feedback can reveal service concerns that numerical ratings miss. This project compares sentiment methods on public tweets and considers their potential application to radiology patient feedback. No patient data or deployed business outcomes are represented.</p>
+<h2>Project Approach</h2>
+<ul>
+<li>Profile 20,000 public tweets from NLTK's Twitter samples.</li>
+<li>Train bag-of-words Naive Bayes and logistic regression on separate positive/negative tweet corpora.</li>
+<li>Compare model behavior with VADER, TextBlob, and emoticon matching.</li>
+<li>Examine sensitivity to added positive words.</li>
+</ul>
+<h2>Historical findings and original context</h2>
+<p>The supplied run reported a mean text length of <strong>121.51 characters</strong> and a classifier vocabulary of <strong>20,770 terms</strong>. Emoticon matching found <strong>482 positive matches</strong> and <strong>14 negative matches</strong>, with overlap not measured in the original run.</p>
+<p>Adding positive tokens to a negative sentence moved Naive Bayes positive probability from <strong>0.222 to 0.904</strong>, TextBlob polarity from <strong>−1.0 to 0.3</strong>, and VADER compound score from <strong>−0.4767 to 0.9022</strong>.</p>
+<p>These are descriptive and illustrative results. No labeled holdout evaluation was performed; no accuracy ranking or healthcare improvement is claimed.</p>
+<h2>Run</h2>
+<pre><code class="language-bash">python -m pip install -r requirements.txt
+jupyter lab notebooks/sentiment_analysis_comparison.ipynb
+</code></pre>
+<p>Run cells from top to bottom. The first run downloads <code>twitter_samples</code> and <code>vader_lexicon</code> from NLTK and requires internet access. Dependencies are unpinned; this workflow has now been re-executed. Selected original aggregate outputs remain in the notebook.</p>
+<h2>Repository Structure</h2>
+<pre><code class="language-text">notebooks/sentiment_analysis_comparison.ipynb
+reports/sentiment_analysis_comparison.html
+requirements.txt
+portfolio_card.html
+README.md
+</code></pre>
+<h2>Data and Limitations</h2>
+<p>Source: NLTK <code>twitter_samples</code>, https://www.nltk.org/nltk_data/. Raw tweets are not bundled. Observe applicable corpus terms and attribution. Rerunning can display public third-party names and handles from the source data. The notebook removes saved tweet excerpts and local machine paths.</p>
+<p>Classifier probabilities and lexicon polarity scores use different scales. Sarcasm, negation, mixed sentiment, domain shift, duplicate posts, and substring matching limit interpretation. Validate on labeled data before operational use.</p>
+<h2>Author</h2>
+<p>Cameron Batts<br />
+GitHub: https://github.com/Cameron-Batts<br />
+Portfolio: https://cameron-batts.github.io</p>
+</main></body></html>

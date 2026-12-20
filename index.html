@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cameron Batts | Data &amp; Analytics Portfolio</title>
+<meta content="Cameron Batts | Data &amp; Analytics Portfolio" property="og:title"/>
+<meta content="Data analytics portfolio focused on healthcare operations, workforce analytics, business analytics, machine learning, and decision support using Power BI, Tableau, Python, R, SQL, and SAS Viya." property="og:description"/>
+<meta content="https://cameron-batts.github.io/powerbi_dashboard.png" property="og:image"/>
+<meta content="https://cameron-batts.github.io" property="og:url"/>
+<meta content="website" property="og:type"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://cameron-batts.github.io/powerbi_dashboard.png" name="twitter:image"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&amp;display=swap" rel="stylesheet"/>
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal-900: #0A1628;
+      --teal-800: #0F2040;
+      --teal-700: #1A3560;
+      --teal-500: #C9A84C;
+      --teal-300: #E8C97A;
+      --teal-100: #F2DFA0;
+      --teal-50:  #FAF4E4;
+      --slate:    #0D1B2E;
+      --slate-mid:#152540;
+      --offwhite: #F7F8FA;
+      --gray-100: #E8EAED;
+      --gray-300: #A8AFBA;
+      --gray-600: #5A6272;
+      --text-main:#0D1B2E;
+      --text-muted:#5A6272;
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 120px; }
+    :focus-visible { outline: 3px solid var(--teal-700); outline-offset: 3px; }
+    nav :focus-visible { outline-color: var(--teal-100); }
+    .project-card { min-width: 0; overflow-wrap: anywhere; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--offwhite);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--slate);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 56px;
+    }
+    .nav-brand {
+      font-family: 'DM Serif Display', serif;
+      color: var(--teal-100);
+      font-size: 1.1rem;
+      letter-spacing: .02em;
+    }
+    .nav-links { display: flex; gap: 0; }
+    .nav-links a {
+      color: var(--gray-300);
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 400;
+      padding: 0 1rem;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    .nav-links a:hover { color: #fff; border-bottom-color: var(--teal-300); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--slate) 0%, var(--slate-mid) 100%);
+      padding: 5rem 2.5rem 4rem;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .hero-photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 4px solid var(--teal-300);
+      object-fit: cover;
+      background: var(--slate-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .hero-photo-placeholder {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 4px solid var(--teal-300);
+      background: var(--slate-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: 'DM Serif Display', serif;
+      color: var(--teal-300);
+      font-size: 2.5rem;
+    }
+    .hero-text { flex: 1; min-width: min(280px, 100%); }
+    .hero-text h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: .5rem;
+    }
+    .hero-text .title-line {
+      color: var(--teal-300);
+      font-size: 1.05rem;
+      font-weight: 300;
+      letter-spacing: .04em;
+      margin-bottom: 1.25rem;
+    }
+    .hero-text p {
+      color: var(--gray-300);
+      font-size: .95rem;
+      max-width: 520px;
+      margin-bottom: 1.75rem;
+    }
+    .hero-ctas { display: flex; gap: .75rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .6rem 1.4rem;
+      border-radius: 6px;
+      font-size: .88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all .2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--teal-500); color: #fff; }
+    .btn-primary:hover { background: var(--teal-700); }
+    .btn-outline { background: transparent; color: var(--teal-100); border: 1.5px solid var(--teal-500); }
+    .btn-outline:hover { background: var(--teal-800); }
+
+    /* ── SECTION WRAPPER ── */
+    .section { padding: 3.5rem 2.5rem; max-width: 1000px; margin: 0 auto; }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.7rem;
+      color: var(--slate);
+      margin-bottom: 1.75rem;
+      padding-bottom: .5rem;
+      border-bottom: 2px solid var(--teal-100);
+      display: inline-block;
+    }
+
+    /* ── CREDENTIALS ── */
+    .cred-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .cred-card {
+      background: #fff;
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+      border-left: 4px solid var(--teal-500);
+    }
+    .cred-card .cred-type {
+      font-size: .72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--teal-700);
+      margin-bottom: .3rem;
+    }
+    .cred-card .cred-name {
+      font-size: .95rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+    .cred-card .cred-school {
+      font-size: .82rem;
+      color: var(--text-muted);
+      margin-top: .25rem;
+    }
+
+    /* ── TABS ── */
+    .tabs-wrapper { margin-top: 0; }
+    .tab-bar {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid var(--gray-100);
+      overflow-x: auto;
+      margin-bottom: 2rem;
+    }
+    .tab-btn {
+      padding: .75rem 1.5rem;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .2s;
+    }
+    .tab-btn:hover { color: var(--text-main); }
+    .tab-btn.active {
+      color: var(--teal-700);
+      font-weight: 500;
+      border-bottom-color: var(--teal-500);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── PROJECT CARDS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+      gap: 1.25rem;
+    }
+    .card-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 8px;
+      margin-bottom: .85rem;
+      border: 1px solid var(--gray-100);
+    }
+    .project-card {
+      background: #fff;
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .project-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(193,168,76,.12); }
+    .project-card .tag {
+      display: inline-block;
+      background: var(--teal-50);
+      color: var(--teal-700);
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      padding: .25rem .6rem;
+      border-radius: 4px;
+      margin-bottom: .75rem;
+    }
+    .project-card h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: .75rem;
+      line-height: 1.3;
+      color: var(--text-main);
+    }
+    .project-card .card-section {
+      margin-bottom: .6rem;
+    }
+    .project-card .card-label {
+      font-size: .7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--teal-500);
+      margin-bottom: .2rem;
+    }
+    .project-card p, .project-card .card-body {
+      font-size: .875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .project-card .card-divider {
+      border: none;
+      border-top: 1px solid var(--gray-100);
+      margin: .75rem 0;
+    }
+    .project-links { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .project-link {
+      font-size: .8rem;
+      color: var(--teal-700);
+      text-decoration: none;
+      border: 1px solid var(--teal-100);
+      padding: .3rem .8rem;
+      border-radius: 20px;
+      transition: background .2s;
+    }
+    .project-link:hover { background: var(--teal-50); }
+
+    /* ── ABOUT / SKILLS ── */
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: 1rem;
+    }
+    .skill-pill {
+      background: var(--teal-50);
+      color: var(--teal-800);
+      font-size: .82rem;
+      padding: .3rem .85rem;
+      border-radius: 20px;
+      border: 1px solid var(--teal-100);
+    }
+
+    /* ── CONTACT ── */
+    .contact-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: .5rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: .9rem;
+    }
+    .contact-item:hover { color: var(--teal-700); }
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--teal-50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--slate);
+      color: var(--gray-600);
+      text-align: center;
+      padding: 2rem;
+      font-size: .82rem;
+      margin-top: 4rem;
+    }
+    footer a { color: var(--teal-300); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 3rem 1.25rem 2.5rem; gap: 2rem; justify-content: center; text-align: center; }
+      .hero-ctas { justify-content: center; }
+      .section { padding: 2.5rem 1.25rem; }
+      nav { padding: 0 1rem; }
+      nav { height: auto; min-height: 56px; flex-wrap: wrap; padding: .6rem 1rem; gap: .2rem; }
+      .nav-links { display: flex; width: 100%; flex-wrap: wrap; gap: .3rem; }
+      .nav-links a { height: 40px; padding: 0 .5rem; }
+    }
+  
+.hero-stats { list-style:none; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:.75rem; margin:0 0 1.5rem; padding:0; max-width:680px; }
+.hero-stats li { border:1px solid rgba(232,201,122,.3); border-radius:10px; padding:.7rem .8rem; }
+.hero-stats strong { display:block; font-family:'DM Serif Display', serif; font-size:1.5rem; font-weight:400; color:var(--teal-300); line-height:1.2; }
+.hero-stats span { display:block; font-size:.8rem; color:var(--gray-300); line-height:1.35; }
+@media (max-width:600px) { .hero-stats { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+</style>
+<style>
+.hero { display: grid; grid-template-columns: 200px minmax(0, 720px); justify-content: center; gap: 3rem; padding: 3.5rem max(1.25rem, calc((100vw - 1040px)/2)); }
+.hero-photo { width: 200px; height: 200px; }
+.hero-text { min-width: 0; }
+.hero-text p { max-width: 680px; }
+.hero-text h1 { font-size: clamp(2rem, 3.8vw, 3rem); }
+.card-img { height: 170px; object-fit: cover; object-position: top; }
+.project-card .card-body { margin-bottom: .55rem; }
+@media(max-width:700px) { .hero { grid-template-columns: 1fr; padding: 2.5rem 1.25rem; gap: 1.5rem; text-align: center; } .hero-photo { width: 144px; height: 144px; margin: auto; } .hero-text p { max-width: 100%; } .hero-ctas { justify-content: center; } }
+@media (min-width:601px) and (max-width:900px) { nav { height:auto; flex-wrap:wrap; padding:.6rem 1.25rem; } .nav-links { flex-wrap:wrap; } .nav-links a { height:40px; padding:0 .65rem; } }
+</style>
+<style>
+/* Responsive enhancements: desktop layout remains unchanged. */
+.nav-toggle { display:none; }
+@media (max-width: 900px) {
+  nav { height: 64px; min-height: 64px; padding: 0 1.25rem; gap: 0; flex-wrap: nowrap; position: sticky; }
+  .nav-brand { flex: 1; }
+  .nav-toggle { display:flex; width:44px; height:44px; align-items:center; justify-content:center; flex-direction:column; gap:5px; cursor:pointer; border:1px solid rgba(232,201,122,.5); border-radius:8px; background:transparent; }
+  .nav-toggle span { display:block; width:20px; height:2px; border-radius:2px; background:var(--teal-300); }
+  .nav-toggle:focus-visible { outline:3px solid var(--teal-100); outline-offset:3px; }
+  .nav-links { display:none; position:absolute; top:100%; left:0; right:0; width:100%; padding:.5rem 1rem 1rem; background:var(--slate); border-top:1px solid rgba(232,201,122,.18); flex-direction:column; flex-wrap:nowrap; gap:0; box-shadow:0 12px 20px rgba(0,0,0,.2); }
+  .nav-links.is-open { display:flex; }
+  .nav-links a { height:auto; min-height:44px; padding:.7rem .8rem; border-bottom:1px solid rgba(255,255,255,.08); font-size:.95rem; }
+  .nav-links a:hover { border-bottom-color:var(--teal-300); }
+  .hero { grid-template-columns: 1fr; padding:3rem 1.5rem; gap:1.5rem; text-align:center; }
+  .hero-photo { width:150px; height:150px; margin:0 auto; }
+  .hero-ctas { justify-content:center; }
+  .hero-text p { max-width:650px; margin-left:auto; margin-right:auto; }
+  .section { padding:3rem 1.5rem; }
+}
+@media (max-width: 600px) {
+  nav { padding:0 1rem; }
+  .hero { padding:2.5rem 1.25rem 2.75rem; gap:1.5rem; }
+  .hero-photo { width:140px; height:140px; }
+  .hero-text h1 { font-size:clamp(2rem,8vw,2.65rem); line-height:1.15; }
+  .hero-text .subtitle, .hero-text .title-line { font-size:.95rem; line-height:1.5; }
+  .hero-text p { font-size:.95rem; line-height:1.7; margin-bottom:1.15rem; }
+  .hero-ctas { gap:.75rem; }
+  .hero-ctas .btn { min-height:44px; justify-content:center; }
+  .section { padding:2.5rem 1.25rem; }
+  .projects-grid { grid-template-columns:minmax(0,1fr); }
+  .project-card { padding:1.1rem; }
+  .project-links { gap:.6rem; }
+  .project-link { min-height:40px; display:inline-flex; align-items:center; padding:.45rem .85rem; }
+  .tab-bar { -webkit-overflow-scrolling:touch; }
+  .tab-btn { min-height:44px; padding:.7rem 1rem; }
+  .contact-row { gap:1rem; }
+  .contact-item { overflow-wrap:anywhere; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+<style>
+/* Recruiter-focused responsive layout */
+.section { width: min(92%, 1440px); max-width: none; padding: 3rem 0; }
+.hero { grid-template-columns: clamp(180px, 20vw, 300px) minmax(0,1fr); padding: 4rem max(4vw, calc((100% - 1440px)/2)); gap: clamp(2rem,5vw,5rem); }
+.hero-photo { width:100%; height:auto; aspect-ratio:1; }
+.hero-text p { max-width: 85ch; font-size:1rem; }
+.hero-text .subtitle { color:var(--teal-300); font-size:1.15rem; }
+.hero-stats { max-width:none; }
+.hero-stats li { padding:1rem; }
+.btn-primary { color:var(--slate); }
+.btn-primary:hover { color:white; }
+.cred-grid,.skill-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.skill-group { background:var(--offwhite); border:1px solid var(--gray-100); border-radius:var(--radius); padding:1.25rem; text-align:left; }
+.skill-group h3 { font-size:1rem; color:var(--slate); }
+.skill-group .skills-row { margin-top:.6rem; }
+.projects-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.projects-grid > .project-card:last-child:nth-child(3n+1) { grid-column:1/-1; }
+.project-card .card-label { color:#80651f; }
+#contact { text-align:center; }
+.contact-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+.contact-item { flex-direction:column; justify-content:center; padding:1.25rem .5rem; border:1px solid var(--gray-100); border-radius:var(--radius); background:var(--offwhite); overflow-wrap:anywhere; }
+footer { margin-top:0; color:var(--gray-300); }
+@media(max-width:900px) { .hero { grid-template-columns:1fr; padding:3rem 4vw; gap:1.5rem; } .hero-photo { width:150px; } .hero-text p { margin-inline:auto; } .cred-grid,.skill-grid,.projects-grid,.contact-row { grid-template-columns:repeat(2,minmax(0,1fr)); } .projects-grid > .project-card:last-child:nth-child(3n+1) { grid-column:auto; } .projects-grid > .project-card:last-child:nth-child(odd) { grid-column:1/-1; } }
+@media(max-width:600px) { .section { padding:2rem 0; } .hero { padding:2.5rem 4vw; } .cred-grid,.skill-grid,.projects-grid,.contact-row { grid-template-columns:1fr; } .hero-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+</style>
+<style>.cred-heading{font-size:1rem;color:var(--text-muted);margin:1rem 0 .75rem}.cred-card{padding:1.4rem}.cred-name{font-weight:600}.cred-year{color:#80651f;font-weight:500;margin-top:.75rem}.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.cert-grid{grid-template-columns:1fr}}</style><style>
+.credentials-section .section-title{display:block;text-align:center;border:0;padding:0;margin:0 0 1.75rem}
+.credentials-section .section-title::after{content:"";display:block;width:80px;height:3px;background:var(--teal-500);margin:.75rem auto 0}
+.credentials-section .cred-heading{margin:1.5rem 0 .75rem;font-weight:500}
+.credentials-section .cred-card{display:flex;flex-direction:column;gap:.5rem;border:1px solid var(--gray-100);border-radius:12px;background:white;padding:1.5rem;min-width:0}
+.credentials-section .credential-icon{width:30px;height:30px;color:#a68b45;margin-bottom:.25rem}
+.credentials-section .cred-name{font-size:1.05rem;font-weight:500}
+.credentials-section .cred-school{font-size:.85rem;margin:0}
+.credentials-section .cred-degree{border-top:1px solid var(--gray-100);padding-top:.75rem;margin-top:.25rem;font-size:.95rem;color:var(--text-main)}
+.credentials-section .cred-year{margin-top:auto;padding-top:.5rem}
+</style><style>
+.technical-section{background:var(--offwhite);border-top:1px solid var(--gray-100)}
+.technical-section .section-title{display:block;text-align:center;border:0;padding:0;margin:0 0 1rem}
+.technical-section .section-title::after{content:"";display:block;width:80px;height:3px;background:var(--teal-500);margin:.75rem auto 0}
+.skills-intro{text-align:center;color:var(--text-muted);max-width:85ch;margin:0 auto 1.5rem;font-size:.95rem}
+.technical-section .skill-group{display:flex;flex-direction:column;gap:.75rem;background:white;border:1px solid var(--gray-100);border-radius:12px;padding:1.5rem;min-width:0}
+.skill-icon{width:30px;height:30px;color:#a68b45}
+.technical-section .skill-group h3{font-size:1.05rem;font-weight:500;border-bottom:1px solid var(--gray-100);padding-bottom:.75rem}
+.technical-section .skills-row{margin:0 0 .5rem;gap:.4rem}
+.technical-section .skill-pill{border:0;border-radius:6px;padding:.35rem .6rem;color:var(--text-main);font-size:.82rem}
+.skill-project-link{margin-top:auto;padding-top:.5rem;color:var(--teal-700);font-size:.85rem;font-weight:500;text-decoration:none}
+.skill-project-link:hover{text-decoration:underline}
+</style><style>
+.featured-section{background:#f7f8fa;border-top:1px solid #e2e5ea}
+#featured .section-title{display:block;text-align:center;border:0;padding:0;margin:0 0 1rem}
+#featured .section-title::after{content:"";display:block;width:80px;height:3px;background:#c9a84c;margin:.75rem auto 0}
+.featured-intro{text-align:center;color:#5a6272;margin:0 auto 1.5rem}
+#featured .projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;align-items:stretch}
+#featured .project-card{display:flex;flex-direction:column;padding:0;border:1px solid #e2e5ea;border-radius:12px;overflow:hidden;background:white;min-width:0}
+#featured .card-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#e8edf3;margin:0;border-radius:0}
+.featured-body{display:flex;flex-direction:column;flex:1;padding:1.25rem;gap:.65rem}
+.featured-tags{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:.8rem;color:#5a6272}
+#featured .tag{background:#faf4e4;color:#80651f;border:0;border-radius:4px;padding:.3rem .5rem;margin:0}
+#featured h3{color:#0d1b2e;font-size:1.1rem;margin:0}
+.featured-metric{font-size:1.8rem;font-weight:600;color:#0d1b2e;line-height:1.2}
+.featured-detail{font-size:.8rem;color:#5a6272}
+#featured .card-label{color:#80651f;font-size:.78rem;font-weight:600;text-transform:none}
+#featured .card-body{color:#344054;font-size:.9rem}
+#featured .project-links{display:flex;flex-direction:column;gap:.65rem;margin-top:auto;padding-top:.75rem}
+#featured .project-links>a{display:block;text-align:center;background:#0d1b2e;color:white;border:0;border-radius:6px;padding:.7rem;text-decoration:none}
+.featured-secondary{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
+#featured .featured-secondary a{background:none;border:0;color:#1a3560;padding:0;font-size:.8rem}
+@media(max-width:700px){#featured .projects-grid{grid-template-columns:1fr}}
+</style><style>
+.library-section{background:#f7f8fa;border-top:1px solid #e2e5ea}.library-section .section-title{display:block;text-align:center;border:0;padding:0;margin:0 0 1rem}.library-section .section-title::after{content:"";display:block;width:80px;height:3px;background:#c9a84c;margin:.75rem auto 0}.library-intro{text-align:center;color:#5a6272;margin-bottom:1.5rem}.library-search-label{display:block;font-size:.85rem;color:#344054;margin-bottom:.35rem}#library-search{width:100%;padding:.8rem;border:1px solid #cbd2dc;border-radius:8px;font:inherit;background:white;color:#0d1b2e}.library-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.library-filters button,#library-more{font:inherit;font-size:.85rem;cursor:pointer;background:white;color:#0d1b2e;border:1px solid #cbd2dc;border-radius:6px;padding:.65rem .9rem}.library-filters button[aria-pressed=true]{background:#0d1b2e;color:white;border-color:#0d1b2e}#library-count{font-size:.85rem;color:#5a6272;margin-bottom:1rem}.library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:stretch}.library-grid .library-card{display:flex;flex-direction:column;gap:.75rem;background:white;border:1px solid #e2e5ea;border-radius:12px;padding:1.25rem;min-width:0}.library-grid .library-card[hidden],#library-more[hidden],#library-empty[hidden]{display:none!important}.library-top{display:flex;align-items:center;justify-content:space-between}.library-top svg{width:28px;height:28px;color:#a68b45}.library-tag{background:#faf4e4;color:#80651f;border-radius:4px;padding:.3rem .5rem;font-size:.8rem}.library-card h3{font-size:1.05rem;color:#0d1b2e;margin:0}.library-card summary{cursor:pointer;font-size:.85rem;color:#1a3560}.library-card details .card-img{width:100%;height:auto;object-fit:contain;margin:.75rem 0}.library-card details .card-section{margin-top:.75rem}.library-links{margin-top:auto;border-top:1px solid #e2e5ea;padding-top:.75rem;display:flex;flex-direction:column;gap:.65rem}.library-links>a{display:block;background:#0d1b2e;color:white;text-align:center;padding:.65rem;border:0;border-radius:6px}.library-links details{text-align:center}.library-links details a{display:inline-block;margin:.4rem}.library-section #library-more{display:block;margin:1.25rem auto 0;width:100%}@media(max-width:700px){.library-grid{grid-template-columns:1fr}}
+</style><style>
+.contact-section{background:#f7f8fa;border-top:1px solid #e2e5ea}.contact-section .section-title{display:block;text-align:center;border:0;padding:0;margin:0 0 1rem}.contact-section .section-title::after{content:"";display:block;width:80px;height:3px;background:#c9a84c;margin:.75rem auto 0}.contact-intro,.contact-subintro{text-align:center;color:#344054;margin:.5rem auto}.contact-subintro{font-size:.9rem;color:#5a6272;margin-bottom:1.5rem}.contact-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}.contact-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.75rem;background:white;border:1px solid #e2e5ea;border-radius:12px;padding:1.25rem;min-width:0}.contact-vector{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#faf4e4;color:#a68b45}.contact-vector svg{width:26px;height:26px}.contact-card h3{font-size:1rem;color:#0d1b2e;margin:0}.contact-card p{font-size:.85rem;color:#5a6272;margin:0 0 .5rem}.contact-card a{margin-top:auto;width:100%;box-sizing:border-box;border:1px solid #cbd2dc;border-radius:6px;padding:.65rem;color:#0d1b2e;text-decoration:none;font-size:.85rem}.contact-card a:hover{background:#faf4e4}.portfolio-footer{background:#0d1b2e;color:#d1d5db;border-top:3px solid #c9a84c;text-align:center;padding:2rem 1rem}.portfolio-footer h2{color:white;font-size:1.25rem;margin:0 0 .5rem}.portfolio-footer p{margin:.5rem 0;color:#d1d5db}.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:1.25rem;margin:1rem 0}.portfolio-footer .footer-links a{color:#e5e7eb;font-size:.85rem}.portfolio-footer hr{border:0;border-top:1px solid #344054;max-width:800px;margin:1rem auto}.portfolio-footer .validation-link{color:#c9a84c}.portfolio-footer .copyright{color:#9ca3af;font-size:.8rem}@media(max-width:900px){.contact-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.contact-cards{grid-template-columns:1fr}}
+</style><style>nav .nav-links .nav-resume{background:#c9a84c;color:#0d1b2e;border-radius:6px;padding:.55rem .9rem;font-weight:600}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a68b45;outline-offset:3px}section[id]{scroll-margin-top:100px}</style></head>
+<body>
+<!-- NAV -->
+<nav aria-label="Main navigation">
+<span class="nav-brand">Cameron Batts</span>
+<button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="portfolio-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="nav-links" id="portfolio-nav-links"><a href="#home">Home</a><a href="#featured">Featured Projects</a><a href="#work">Project Library</a><a href="#skills">Technical Skills</a><a href="#contact">Contact</a></div>
+</nav>
+<!-- HERO -->
+<section class="hero" id="home">
+<img alt="Cameron Batts" class="hero-photo" src="headshot.jpg"/>
+<div class="hero-text"><h1>Cameron Batts</h1><p class="subtitle">Data Analytics | Business Intelligence | Business Operations</p>
+<p>Healthcare operations leader with 10+ years of experience applying data analytics, business intelligence and process improvement to reduce costs, optimize workforce performance and support leadership decisions. Replaced manual reporting with Power BI dashboards integrating multiple data sources.</p>
+<ul class="hero-stats" aria-label="Career highlights"><li><strong>10+ yrs</strong><span>Healthcare operations</span></li><li><strong>120</strong><span>Personnel across 9 departments</span></li><li><strong>$44M</strong><span>Budgets managed</span></li><li><strong>$1.1M</strong><span>Savings delivered</span></li></ul>
+<p>Target roles: Data Analyst · Business Analyst · Business Intelligence Analyst</p><div class="hero-ctas">
+<a class="btn btn-primary" href="#featured">View Featured Projects</a>
+<a class="btn btn-outline" href="Cameron_Batts_Resume_PDF.pdf" rel="noopener" target="_blank">View Résumé</a>
+<a class="btn btn-outline" href="https://www.linkedin.com/in/cameron-batts/" rel="noopener" target="_blank">LinkedIn</a>
+</div></div>
+</section><section aria-label="Credentials" class="section credentials-section"><h2 class="section-title">Education &amp; Professional Credentials</h2><h3 class="cred-heading">Education</h3><div class="cred-grid"><article class="cred-card"><svg class="credential-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5-10-5Z M6 11v6c4 3 8 3 12 0v-6 M22 9v7"/></svg><div class="cred-name">Duke University</div><div class="cred-school">The Fuqua School of Business</div><div class="cred-degree">Master of Science in Quantitative Management (MSQM)</div><div class="cred-year">2026</div></article><article class="cred-card"><svg class="credential-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5-10-5Z M6 11v6c4 3 8 3 12 0v-6 M22 9v7"/></svg><div class="cred-name">University of Illinois Urbana-Champaign</div><div class="cred-school">Gies College of Business</div><div class="cred-degree">Master of Business Administration (MBA)</div><div class="cred-year">2022</div></article><article class="cred-card"><svg class="credential-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5-10-5Z M6 11v6c4 3 8 3 12 0v-6 M22 9v7"/></svg><div class="cred-name">Ashford University</div><div class="cred-school">Global Campus</div><div class="cred-degree">Bachelor of Arts in Healthcare Administration</div><div class="cred-year">2017</div></article></div><h3 class="cred-heading">Professional Certifications</h3><div class="cred-grid cert-grid"><article class="cred-card"><svg class="credential-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="m8 12-2 9 6-3 6 3-2-9"/></svg><div class="cred-name">Project Management Professional (PMP)</div><div class="cred-school">Project Management Institute</div><div class="cred-year">2026</div></article><article class="cred-card"><svg class="credential-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="m8 12-2 9 6-3 6 3-2-9"/></svg><div class="cred-name">SAS Certified Specialist – Visual Analytics for SAS Viya</div><div class="cred-school">SAS</div><div class="cred-year">2026</div></article></div></section>
+<!-- SKILLS -->
+<section id="skills" class="technical-section"><div class="section"><h2 class="section-title">Technical Skills &amp; Competencies</h2><p class="skills-intro">Analytical tools and methodologies supporting business intelligence, operational performance and data-driven decision-making.</p><div class="skill-grid"><article class="skill-group"><svg class="skill-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V10h4v10 M10 20V4h4v16 M17 20v-7h4v7"/></svg><h3>Business Intelligence</h3><div class="skills-row"><span class="skill-pill">Power BI</span><span class="skill-pill">DAX</span><span class="skill-pill">Tableau</span><span class="skill-pill">SAS Visual Analytics</span><span class="skill-pill">Dashboard Development</span><span class="skill-pill">Data Visualization</span><span class="skill-pill">Microsoft Fabric</span><span class="skill-pill">Key Performance Indicator (KPI) Reporting</span></div><a class="skill-project-link" href="#work" data-library-filter="powerbi">View BI Projects →</a></article><article class="skill-group"><svg class="skill-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c0-5 16-5 16 0s-16 5-16 0Z M4 6v12c0 5 16 5 16 0V6 M4 12c0 5 16 5 16 0"/></svg><h3>Databases &amp; Cloud</h3><div class="skills-row"><span class="skill-pill">SQL</span><span class="skill-pill">SQLite</span><span class="skill-pill">Snowflake</span><span class="skill-pill">CTEs</span><span class="skill-pill">Window Functions</span><span class="skill-pill">Power Query</span><span class="skill-pill">Data Modeling</span><span class="skill-pill">ETL (Extract, Transform, Load)</span></div><a class="skill-project-link" href="#work" data-library-filter="sql">View SQL Projects →</a></article><article class="skill-group"><svg class="skill-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><h3>Programming &amp; Data Analysis</h3><div class="skills-row"><span class="skill-pill">Python</span><span class="skill-pill">R</span><span class="skill-pill">pandas</span><span class="skill-pill">Data Cleaning</span><span class="skill-pill">Exploratory Data Analysis</span></div><a class="skill-project-link" href="#work" data-library-filter="python">View Analytics Projects →</a></article><article class="skill-group"><svg class="skill-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16 M12 5C5 0 1 9 5 12c-4 5 3 11 7 7 M12 5c7-5 11 4 7 7 4 5-3 11-7 7"/></svg><h3>Statistics &amp; Machine Learning</h3><div class="skills-row"><span class="skill-pill">Statistical Analysis</span><span class="skill-pill">Regression</span><span class="skill-pill">Classification</span><span class="skill-pill">Clustering</span><span class="skill-pill">PCA</span><span class="skill-pill">scikit-learn</span><span class="skill-pill">BERT</span></div><a class="skill-project-link" href="#work" data-library-filter="python">View ML Projects →</a></article><article class="skill-group"><svg class="skill-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H3z M8 21h8 M12 17v4"/></svg><h3>Enterprise &amp; Collaboration Tools</h3><div class="skills-row"><span class="skill-pill">Microsoft Office</span><span class="skill-pill">Microsoft 365</span><span class="skill-pill">Microsoft Excel</span><span class="skill-pill">PivotTables</span><span class="skill-pill">XLOOKUP</span><span class="skill-pill">Microsoft Word</span><span class="skill-pill">Microsoft PowerPoint</span><span class="skill-pill">Microsoft Outlook</span><span class="skill-pill">Microsoft Teams</span><span class="skill-pill">Microsoft SharePoint</span><span class="skill-pill">Atlassian Jira</span><span class="skill-pill">Zoom</span></div></article><article class="skill-group"><svg class="skill-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v14H3z M8 7V3h8v4 M3 12h18 M10 12v3h4v-3"/></svg><h3>Business Analysis &amp; Operations</h3><div class="skills-row"><span class="skill-pill">Process Improvement</span><span class="skill-pill">Workforce Analytics</span><span class="skill-pill">Budget Analysis</span><span class="skill-pill">Performance Reporting</span><span class="skill-pill">Stakeholder Coordination</span><span class="skill-pill">Requirements Gathering</span><span class="skill-pill">Business Process Mapping</span></div><a class="skill-project-link" href="#featured">View Featured Projects →</a></article></div></div></section>
+<!-- FEATURED PROJECT -->
+<section id="featured" class="featured-section"><div class="section"><h2 class="section-title">Featured Projects</h2><p class="featured-intro">Selected analytics projects demonstrating business intelligence, technical capabilities and data-driven problem solving.</p><div class="projects-grid"><article class="project-card"><img alt="Power BI healthcare dashboard preview" class="card-img" src="powerbi_dashboard.png"/><div class="featured-body"><div class="featured-tags"><span class="tag">Power BI</span><span>Healthcare Operations</span></div><h3>Healthcare Operations &amp; Workforce Analytics</h3><div class="featured-metric">4-page dashboard</div><div class="featured-detail">Staffing, qualifications and access to care (synthetic data)</div><hr class="card-divider"/><div class="card-section"><div class="card-label">Business Problem</div><div class="card-body">Consolidate workforce and operational reporting.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Developed a multi-page Power BI report.</div></div><div class="card-section"><div class="card-label">Key Findings</div><div class="card-body">Unified operational reporting for leadership decisions.</div></div><div class="project-links"><a class="project-link" href="powerbi_healthcare_operations.html" rel="noopener" target="_blank">View Analysis</a><div class="featured-secondary"><a class="project-link" href="healthcare_operations_dashboard.pdf" rel="noopener" target="_blank">View Dashboard PDF →</a></div></div></div></article><article class="project-card"><img alt="Bar chart of median emergency department minutes by ED volume" class="card-img" loading="lazy" src="healthcare_ed_preview.svg"/><div class="featured-body"><div class="featured-tags"><span class="tag">SQL</span><span>Healthcare Analytics</span></div><h3>Emergency Department Wait Times</h3><div class="featured-metric">4,081 hospitals</div><div class="featured-detail">CMS Care Compare data</div><hr class="card-divider"/><div class="card-section"><div class="card-label">Business Problem</div><div class="card-body">Identify emergency department throughput challenges.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Cleaned and analyzed data using SQLite, CTEs and window functions.</div></div><div class="card-section"><div class="card-label">Key Findings</div><div class="card-body">Identified higher patient departure rates at slower EDs.</div></div><div class="project-links"><a class="project-link" href="healthcare_ed_throughput.html">View Analysis</a><div class="featured-secondary"><a class="project-link" href="https://github.com/Cameron-Batts/ED-Wait-Times-SQL" rel="noopener" target="_blank">View SQL →</a></div></div></div></article><article class="project-card"><img alt="Tableau Sales Dashboard" class="card-img" src="tableau_dashboard.png"/><div class="featured-body"><div class="featured-tags"><span class="tag">Tableau</span><span>Sales Analytics</span></div><h3>North American Sales &amp; Customer Analytics</h3><div class="featured-metric">$2.33M</div><div class="featured-detail">Sales analyzed across four regions</div><hr class="card-divider"/><div class="card-section"><div class="card-label">Business Problem</div><div class="card-body">Evaluate sales, profitability and shipping performance.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Built interactive regional and customer dashboards.</div></div><div class="card-section"><div class="card-label">Key Findings</div><div class="card-body">Tracked $292K in profit and flagged shipping delays.</div></div><div class="project-links"><a class="project-link" href="tableau_sales_dashboard.html" rel="noopener" target="_blank">View Analysis</a><div class="featured-secondary"><a class="project-link" href="https://github.com/Cameron-Batts/Tableau-Sales-Dashboard" rel="noopener" target="_blank">View Repository →</a><a class="project-link" href="Tableau_Sales_Dashboard.pdf" rel="noopener" target="_blank">View Export →</a><a class="project-link" href="https://github.com/Cameron-Batts/Tableau-Sales-Dashboard/tree/main/Workbooks" rel="noopener" target="_blank">View Workbooks →</a></div></div></div></article><article class="project-card"><img alt="Retail sales analysis report preview" class="card-img" loading="lazy" src="retail_preview.jpg"/><div class="featured-body"><div class="featured-tags"><span class="tag">Python</span><span>Business Analytics</span></div><h3>Retail Sales Analysis</h3><div class="featured-metric">421,570</div><div class="featured-detail">Department-week sales records</div><hr class="card-divider"/><div class="card-section"><div class="card-label">Business Problem</div><div class="card-body">Compare nonholiday sales across 45 stores.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Validated joins and aggregated sales using pandas.</div></div><div class="card-section"><div class="card-label">Key Findings</div><div class="card-body">Identified sales performance differences by store type.</div></div><div class="project-links"><a class="project-link" href="retail_sales_analysis.html">View Analysis</a><div class="featured-secondary"><a class="project-link" href="https://github.com/Cameron-Batts/Retail-Sales-Analysis" rel="noopener" target="_blank">View Code →</a></div></div></div></article><article class="project-card"><img alt="Bank marketing analysis report preview" class="card-img" loading="lazy" src="bank_preview.jpg"/><div class="featured-body"><div class="featured-tags"><span class="tag">Python</span><span>Machine Learning</span></div><h3>Bank Marketing Prediction</h3><div class="featured-metric">€57,190</div><div class="featured-detail">Simulated test-set campaign value</div><hr class="card-divider"/><div class="card-section"><div class="card-label">Business Problem</div><div class="card-body">Improve deposit campaign targeting.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Compared classification models using a campaign value function.</div></div><div class="card-section"><div class="card-label">Key Findings</div><div class="card-body">Tuned random forest produced the highest simulated value.</div></div><div class="project-links"><a class="project-link" href="bank_marketing_prediction.html">View Analysis</a><div class="featured-secondary"><a class="project-link" href="https://github.com/Cameron-Batts/Bank-Marketing-Prediction" rel="noopener" target="_blank">View Code →</a></div></div></div></article><article class="project-card"><img alt="SAS US Aviation Industry Trends" class="card-img" src="aviation_passengers_dashboard.png"/><div class="featured-body"><div class="featured-tags"><span class="tag">SAS Viya</span><span>Industry Analytics</span></div><h3>U.S. Aviation Industry Trends</h3><div class="featured-metric">5 datasets</div><div class="featured-detail">Passenger, employment and revenue analysis</div><hr class="card-divider"/><div class="card-section"><div class="card-label">Business Problem</div><div class="card-body">Assess aviation industry disruption during 2020.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Integrated and analyzed five CSV tables.</div></div><div class="card-section"><div class="card-label">Key Findings</div><div class="card-body">Quantified industry changes and identified data gaps.</div></div><div class="project-links"><a class="project-link" href="sas_us_aviation_industry_trends.html" rel="noopener" target="_blank">View Analysis</a><div class="featured-secondary"><a class="project-link" href="https://github.com/Cameron-Batts/SAS-US-Aviation-Industry-Trends" rel="noopener" target="_blank">View Code →</a></div></div></div></article></div></div></section>
+<!-- WORK TABS --><section id="work" class="library-section"><div class="section"><h2 class="section-title">Project Library</h2><p class="library-intro">Explore 29 analytics projects spanning business intelligence, programming, statistical analysis and machine learning.</p><label class="library-search-label" for="library-search">Search projects or technologies</label><input id="library-search" type="search" placeholder="Search projects or technologies..."><div class="library-filters" aria-label="Project categories"><button type="button" data-filter="all" aria-pressed="true">All (29)</button><button type="button" data-filter="powerbi" aria-pressed="false">Power BI (1)</button><button type="button" data-filter="sql" aria-pressed="false">SQL (1)</button><button type="button" data-filter="tableau" aria-pressed="false">Tableau (1)</button><button type="button" data-filter="python" aria-pressed="false">Python (13)</button><button type="button" data-filter="r" aria-pressed="false">R (7)</button><button type="button" data-filter="sas" aria-pressed="false">SAS Viya (6)</button></div><p id="library-count" aria-live="polite">Showing all 29 projects</p><div class="library-grid"><article class="project-card library-card" data-category="powerbi"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20V10h4v10 M10 20V4h4v16 M17 20v-7h4v7"/></svg><span class="library-tag">Power BI</span></div><h3>Healthcare Operations &amp; Workforce Analytics Dashboard</h3><details><summary>Project details</summary><span class="tag">Power BI · Healthcare Operations</span><img alt="Power BI healthcare dashboard preview" class="card-img" src="powerbi_dashboard.png"/><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Bring together personnel coverage, qualifications, inbound/outbound staffing and access-to-care views for healthcare operations.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Built a four-page Power BI report, shown here with synthetic data, covering headcount, qualifications, inbound/outbound staffing and access-to-care days by imaging service.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">One view of staffing coverage, qualifications, personnel moves and access to care for leadership decisions.</div></div></details><div class="library-links"><a class="project-link" href="powerbi_healthcare_operations.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="healthcare_operations_dashboard.pdf" rel="noopener" target="_blank">View Export</a></details></div></article><article class="project-card library-card" data-category="sql"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6c0-5 16-5 16 0s-16 5-16 0Z M4 6v12c0 5 16 5 16 0V6 M4 12c0 5 16 5 16 0"/></svg><span class="library-tag">SQL</span></div><h3>Emergency Department Wait Times Across U.S. Hospitals</h3><details><summary>Project details</summary><span class="tag">SQL · Healthcare Operations</span><img alt="Bar chart of median emergency department minutes by ED volume" class="card-img" loading="lazy" src="healthcare_ed_preview.svg"/><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Find where patients spend the longest time in U.S. emergency departments and what goes with long stays.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Loaded CMS Care Compare data for 4,081 hospitals into SQLite, cleaned and pivoted it in SQL, and analyzed it with CTEs and window functions.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">The slowest quarter of EDs lose 4.2x more patients before they are seen (2.95% vs. 0.7%). Mental health patients spend a median 247 minutes in the ED, versus 157 for other patients.</div></div></details><div class="library-links"><a class="project-link" href="healthcare_ed_throughput.html">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/ED-Wait-Times-SQL" rel="noopener" target="_blank">View SQL</a></details></div></article><article class="project-card library-card" data-category="tableau"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20V10h4v10 M10 20V4h4v16 M17 20v-7h4v7"/></svg><span class="library-tag">Tableau</span></div><h3>North American Sales &amp; Customer Analytics Dashboard</h3><details><summary>Project details</summary><span class="tag">Tableau  ·  Sales Analytics  ·  Data Visualization</span><img alt="Tableau Sales Dashboard" class="card-img" src="tableau_dashboard.png"/><div class="card-section">
+<div class="card-label">Problem</div>
+<div class="card-body">Sales leadership lacked a unified view of regional performance, category trends, customer profitability, and shipping compliance across North American markets spanning four regions and three product categories.</div>
+</div><div class="card-section">
+<div class="card-label">Approach</div>
+<div class="card-body">Built a multi-tab Tableau dashboard featuring an interactive geographic sales map, category trend lines across 2022 to 2025, customer-level sales and profit breakdowns, regional drill-downs for West, Central, South, and East, and a product-level shipping performance tracker flagging items exceeding delivery targets.</div>
+</div><div class="card-section">
+<div class="card-label">Results</div>
+<div class="card-body">Tracks $2.33M in sales and $292K in profit across four regions, with late-shipping products flagged.</div>
+</div></details><div class="library-links"><a class="project-link" href="tableau_sales_dashboard.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="Tableau_Sales_Dashboard.pdf" rel="noopener" target="_blank">View Export</a><a class="project-link" href="https://github.com/Cameron-Batts/Tableau-Sales-Dashboard" rel="noopener" target="_blank">View Repository</a><a class="project-link" href="https://github.com/Cameron-Batts/Tableau-Sales-Dashboard/tree/main/Workbooks" rel="noopener" target="_blank">View Workbooks</a></details></div></article><article class="project-card library-card" data-category="python"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">Python</span></div><h3>Airline Refund Decisions: LLM Prompt Evaluation</h3><details><summary>Project details</summary><span class="tag">Python · LLM Evaluation · Prompt Engineering</span><div class="card-section"><div class="card-label">Problem</div><div class="card-body">LLM-generated policy decisions can be incorrect despite valid formatting and can follow instructions embedded in untrusted case text.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Adapted a 13-case synthetic refund-policy experiment comparing minimal, policy and policy-plus-examples prompts, with separate parsing, accuracy and injection checks.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">Adding policy context raised correct decisions from 7 of 13 to 10 of 13; the prompt-injection case is flagged for follow-up.</div></div></details><div class="library-links"><a class="project-link" href="airline_refund_llm_evaluation.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Airline-Refund-LLM-Evaluation" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="python"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">Python</span></div><h3>Movie Review Sentiment Classification with BERT</h3><details><summary>Project details</summary><span class="tag">Python · NLP · BERT · Collaborative Project</span><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Classifying short movie reviews requires models that recognize sentiment beyond isolated word counts.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Verified Naive Bayes and logistic regression on the predefined splits. Prepared a seeded MPS/CUDA workflow for a new two-epoch BERT run, which remains pending.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">Naive Bayes and logistic regression reached 77.8% and 76.4% accuracy. BERT reached 84.8% in the original run; the seeded rerun is still pending.</div></div></details><div class="library-links"><a class="project-link" href="movie_review_sentiment_bert.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Movie-Review-Sentiment-BERT" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="python"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">Python</span></div><h3>Financial Sentiment Classification with BERT Fine-Tuning</h3><details><summary>Project details</summary><span class="tag">Python · NLP · BERT · Fine-Tuning</span><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Classify sentiment in financial news.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Compared baseline classifiers and BERT adaptations on a 2,423-sentence sample.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">Fine-tuned BERT reached 84.1% accuracy and 0.82 macro F1, up from 76.1% and 0.64 for logistic regression.</div></div></details><div class="library-links"><a class="project-link" href="financial_sentiment_bert.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Financial-Sentiment-BERT-Finetuning" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="python"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">Python</span></div><h3>Book Topic Modeling &amp; Financial Entity Extraction</h3><details><summary>Project details</summary><span class="tag">Python · NLP · Topic Modeling · NER</span><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Large text collections need interpretable themes and reliable entity extraction to support browsing and document review.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Executed POS-aware preprocessing, four LDA configurations and financial NER, including full entity spans from raw text. Kept source text and entity examples local.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">Compared four LDA topic configurations and extracted full-span financial entities from raw text.</div></div></details><div class="library-links"><a class="project-link" href="book_topics_and_financial_ner.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Book-Topic-Modeling-and-Financial-NER" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="python"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">Python</span></div><h3>Word Embeddings: Domain-Specific vs. Pretrained Models</h3><details><summary>Project details</summary><span class="tag">Python · NLP · Word Embeddings</span><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Semantic similarity can reflect domain context or shared spelling, making useful text representations difficult to select.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Trained four Word2Vec/FastText models for ten epochs with the documented preprocessing and settings. Kept optional Google News downloads disabled and recorded aggregate outputs.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">Trained four Word2Vec and FastText models on 2,000 reviews and compared how architecture and subwords change similarity results.</div></div></details><div class="library-links"><a class="project-link" href="word_embedding_comparison.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Word-Embedding-Comparison" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="python"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">Python</span></div><h3>Multi-Class Sentiment Classification</h3><details><summary>Project details</summary><span class="tag">Python · NLP · Multi-Class Classification</span><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Short social-media posts contain mixed emotional signals, making negative, neutral, and positive sentiment difficult to distinguish.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Reran the original 80/20 split and training-only vocabulary. Compared trained classifiers with fixed TextBlob cutoffs and cutoffs selected on separate validation data.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">Logistic regression led with a weighted F1 of 0.56, ahead of Naive Bayes (0.51) and TextBlob (0.48).</div></div></details><div class="library-links"><a class="project-link" href="multiclass_sentiment_classification.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Multiclass-Sentiment-Classification" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="python"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">Python</span></div><h3>Sentiment Analysis Comparison for Decision Support</h3><details><summary>Project details</summary><span class="tag">Python · NLP · Sentiment Analysis</span><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Text feedback requires interpretable sentiment methods that account for coverage and context limitations.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Reran Naive Bayes, logistic regression, VADER, TextBlob and emoticon matching on the NLTK corpora, including a controlled sentence-sensitivity demonstration.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">Compared five sentiment methods on a 20,770-term vocabulary and showed how small wording changes shift scores.</div></div></details><div class="library-links"><a class="project-link" href="sentiment_analysis_comparison.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Sentiment-Analysis-Comparison" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="python"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">Python</span></div><h3>LASSO Feature Selection &amp; Regression Pipeline</h3><details><summary>Project details</summary><span class="tag">Python  ·  LASSO  ·  Regularization</span><div class="card-section">
+<div class="card-label">Problem</div>
+<div class="card-body">With 100 predictors in a dataset where only 10 are truly relevant, standard regression models overfit by including noise variables, reducing reliability and interpretability.</div>
+</div><div class="card-section">
+<div class="card-label">Approach</div>
+<div class="card-body">Built a LASSO regression pipeline in Python using scikit-learn with StandardScaler and GridSearchCV to tune the regularization parameter across 50 candidate values via cross-validation.</div>
+</div><div class="card-section">
+<div class="card-label">Results</div>
+<div class="card-body">LASSO kept all 10 informative predictors and set the other 90 coefficients to zero.</div>
+</div></details><div class="library-links"><a class="project-link" href="lasso_regression_pipeline.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Lasso-Regression-Pipeline" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="python"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">Python</span></div><h3>SVM Classification with Kernel Trick &amp; Feature Engineering</h3><details><summary>Project details</summary><span class="tag">Python  ·  SVM  ·  Feature Engineering</span><div class="card-section">
+<div class="card-label">Problem</div>
+<div class="card-body">Two-class data arranged in a radial pattern was not linearly separable, causing logistic regression to achieve only 58.9% accuracy, well below a useful decision threshold.</div>
+</div><div class="card-section">
+<div class="card-label">Approach</div>
+<div class="card-body">Compared an RBF kernel SVM with gamma tuning via GridSearchCV against logistic regression. Also engineered a radial distance feature (x3) to make the classes linearly separable without a kernel, achieving perfect separation.</div>
+</div><div class="card-section">
+<div class="card-label">Results</div>
+<div class="card-body">An engineered radial feature let plain logistic regression separate the classes as well as an RBF-kernel SVM.</div>
+</div></details><div class="library-links"><a class="project-link" href="svm_feature_engineering.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Svm-Classification-Feature-Engineering" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="python"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">Python</span></div><h3>Bank Marketing Campaign Prediction &amp; Profit Optimization</h3><details><summary>Project details</summary><span class="tag">Python  ·  AdaBoost  ·  Random Forest</span><div class="card-section">
+<div class="card-label">Problem</div>
+<div class="card-body">A bank needed to identify which customers were likely to subscribe to a term deposit following a marketing campaign, maximizing campaign profitability rather than just prediction accuracy.</div>
+</div><div class="card-section">
+<div class="card-label">Approach</div>
+<div class="card-body">Compared AdaBoost, Decision Tree, and a tuned Random Forest using a custom value function optimized for marketing profit. Applied one-hot encoding, train/test splitting, and 5-fold GridSearchCV on the Random Forest.</div>
+</div><div class="card-section">
+<div class="card-label">Results</div>
+<div class="card-body">The tuned random forest delivered the highest campaign value, a simulated €57,190 on the test set.</div>
+</div></details><div class="library-links"><a class="project-link" href="bank_marketing_prediction.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Bank-Marketing-Prediction" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="python"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">Python</span></div><h3>Mall Customer Segmentation via Clustering</h3><details><summary>Project details</summary><span class="tag">Python  ·  K-Means  ·  Clustering  ·  PCA</span><div class="card-section">
+<div class="card-label">Problem</div>
+<div class="card-body">Retail marketers needed to segment mall shoppers into meaningful groups based on age, income, and spending behavior to support targeted marketing strategies.</div>
+</div><div class="card-section">
+<div class="card-label">Approach</div>
+<div class="card-body">Reran six cluster-count searches on 200 customers using K-Means and Ward clustering on original feature scales, alongside PCA on standardized features.</div>
+</div><div class="card-section">
+<div class="card-label">Results</div>
+<div class="card-body">Found six customer segments consistently across six cluster searches; two principal components explain 77.6% of variance.</div>
+</div></details><div class="library-links"><a class="project-link" href="mall_customer_segmentation.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Mall-Customer-Segmentation" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="python"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">Python</span></div><h3>Regression Interpretation, Classification Metrics &amp; Advertising Prediction</h3><details><summary>Project details</summary><span class="tag">Python  ·  Linear Regression  ·  Logistic Regression  ·  Classification</span><div class="card-section">
+<div class="card-label">Problem</div>
+<div class="card-body">Business analysts needed to interpret regression coefficients in real-world terms, evaluate classification model performance beyond simple accuracy, and predict sales outcomes from marketing spend data.</div>
+</div><div class="card-section">
+<div class="card-label">Approach</div>
+<div class="card-body">Executed the included advertising regression and checked illustrative confusion-matrix arithmetic. Archived vehicle and bank model summaries remain separate from the reproducible fit.</div>
+</div><div class="card-section">
+<div class="card-label">Results</div>
+<div class="card-body">The advertising model explains 94.6% of sales variance (R² 0.946) and predicts $71,833 in sales for a sample budget.</div>
+</div></details><div class="library-links"><a class="project-link" href="regression_classification_metrics.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Regression-Classification-Metrics" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="python"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">Python</span></div><h3>Retail Sales &amp; Store Performance Analysis</h3><details><summary>Project details</summary><span class="tag">Python  ·  pandas  ·  EDA  ·  GroupBy</span><div class="card-section">
+<div class="card-label">Problem</div>
+<div class="card-body">Retail sales data across 45 stores of varying types and sizes needed to be cleaned, merged, and analyzed to surface performance differences and support inventory and staffing decisions.</div>
+</div><div class="card-section">
+<div class="card-label">Approach</div>
+<div class="card-body">Used pandas to validate a many-to-one join, exclude holiday records and aggregate department sales to store-week totals before comparing store types.</div>
+</div><div class="card-section">
+<div class="card-label">Results</div>
+<div class="card-body">Type A stores averaged $1.37M per non-holiday week, 1.7x Type B ($817K) and 2.9x Type C ($473K).</div>
+</div></details><div class="library-links"><a class="project-link" href="retail_sales_analysis.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Retail-Sales-Analysis" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="r"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">R</span></div><h3>Financial Risk Analytics</h3><details><summary>Project details</summary><span class="tag">R · Financial Risk · Survival Analysis</span><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Assess bond cash flows, retirement spending, portfolio tail risk and mortgage default under clearly stated assumptions.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Eight executed R analyses covering Treasury valuation, liability matching, bootstrap simulations, GARCH comparisons, illustrative hedge sizing and Cox survival models.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">Eight reproducible R analyses with verified bond ladder cash flows and a mortgage default survival model.</div></div></details><div class="library-links"><a class="project-link" href="financial_risk.html">View Analyses</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Cameron-Batts.github.io/tree/main/financial-risk">View Code</a></details></div></article><article class="project-card library-card" data-category="r"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">R</span></div><h3>Benford's Law Analysis: 2009 Iranian Election Data</h3><details><summary>Project details</summary><span class="tag">R  ·  Statistical Analysis  ·  Digit Distributions</span><div class="card-section">
+<div class="card-label">Problem</div>
+<div class="card-body">Following the 2009 Iranian presidential election, widespread allegations of voter fraud prompted protests across the country. The question was whether reported vote totals showed statistical patterns inconsistent with naturally occurring numbers.</div>
+</div><div class="card-section">
+<div class="card-label">Approach</div>
+<div class="card-body">Executed the R first-digit analysis of 30 provincial totals, retaining the sparse-count caveat and adding a fixed-null simulation with 100,000 replicates.</div>
+</div><div class="card-section">
+<div class="card-label">Results</div>
+<div class="card-body">Simulated p-value of 0.46 across 30 provincial totals: the first digits fit Benford's Law, so this test alone gives no sign of manipulation.</div>
+</div></details><div class="library-links"><a class="project-link" href="benford_iran_election.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Benford-Iran-Election" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="r"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">R</span></div><h3>Housing Market Outlier Detection &amp; Regression Analysis</h3><details><summary>Project details</summary><span class="tag">R  ·  Regression  ·  Outlier Detection</span><div class="card-section">
+<div class="card-label">Problem</div>
+<div class="card-body">Housing sale price data contained missing values, anomalous records, and potential outliers that could distort predictive model accuracy before and after the 2009 market shift.</div>
+</div><div class="card-section">
+<div class="card-label">Approach</div>
+<div class="card-body">Executed the before/after regression and hypothetical 30-price replacement scenario. Preserved the formulas and assumptions while fixing diagnostic plotting and facet-axis layouts.</div>
+</div><div class="card-section">
+<div class="card-label">Results</div>
+<div class="card-body">Built before/after models on the 2009 market shift; a price-replacement scenario raised R² from 0.87 to 0.92.</div>
+</div></details><div class="library-links"><a class="project-link" href="housing_outlier_regression.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Housing-Outlier-Regression" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="r"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">R</span></div><h3>Loan Default Prediction via Decision Trees</h3><details><summary>Project details</summary><span class="tag">R  ·  Decision Trees  ·  Machine Learning</span><div class="card-section">
+<div class="card-label">Problem</div>
+<div class="card-body">Loan default data was heavily imbalanced, causing naive models to fail at detecting defaults and limiting the usefulness of predictions for risk management decisions.</div>
+</div><div class="card-section">
+<div class="card-label">Approach</div>
+<div class="card-body">Executed the revised R workflow with a split before preprocessing, training-only imputation and resampling, an illustrative loss matrix and fixed-cp pruning.</div>
+</div><div class="card-section">
+<div class="card-label">Results</div>
+<div class="card-body">Caught 98.6% of defaults on the test set, at the cost of many false positives (11.8% precision), showing the recall/precision tradeoff.</div>
+</div></details><div class="library-links"><a class="project-link" href="loan_default_decision_tree.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Loan-Default-Decision-Tree" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="r"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">R</span></div><h3>Loan Default Prediction via Logistic Regression</h3><details><summary>Project details</summary><span class="tag">R  ·  Logistic Regression  ·  Classification</span><div class="card-section">
+<div class="card-label">Problem</div>
+<div class="card-body">Lenders needed a statistically grounded model to identify borrowers at risk of default using credit grade, income, employment history, and age data.</div>
+</div><div class="card-section">
+<div class="card-label">Approach</div>
+<div class="card-body">Executed the reconstructed logistic workflow with training-only imputation, equal-row AIC comparisons and three prespecified test thresholds.</div>
+</div><div class="card-section">
+<div class="card-label">Results</div>
+<div class="card-body">At a 0.2 threshold the model kept 94.8% specificity with 12.5% default recall, showing how threshold choice drives risk decisions.</div>
+</div></details><div class="library-links"><a class="project-link" href="loan_default_logistic.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Loan-Default-Logistic" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="r"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">R</span></div><h3>NYC Flight Delay &amp; Anomaly Detection</h3><details><summary>Project details</summary><span class="tag">R  ·  Anomaly Detection  ·  EDA</span><div class="card-section">
+<div class="card-label">Problem</div>
+<div class="card-body">Airlines and airports needed to understand which weather conditions were most strongly associated with flight delays and cancellations across New York City airports.</div>
+</div><div class="card-section">
+<div class="card-label">Approach</div>
+<div class="card-body">Executed the R weather join and missingness checks, then reproduced the matched-flight summaries and restricted weather plots for delays over 100 minutes.</div>
+</div><div class="card-section">
+<div class="card-label">Results</div>
+<div class="card-body">Matched 335,220 flights to weather records (average delay 12.6 minutes) and profiled the conditions behind severe delays.</div>
+</div></details><div class="library-links"><a class="project-link" href="nyc_flight_delay_analysis.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/NYC-Flight-Delay-Analysis" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="r"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg><span class="library-tag">R</span></div><h3>Housing Price Forecasting via Time Series &amp; VAR Analysis</h3><details><summary>Project details</summary><span class="tag">R  ·  Time Series  ·  ARIMA  ·  VAR  ·  Forecasting</span><div class="card-section">
+<div class="card-label">Problem</div>
+<div class="card-body">Housing market analysts needed to forecast U.S. home price growth using historical price data and exogenous drivers like housing starts, while accounting for seasonality, non-stationarity, and temporal persistence in the series.</div>
+</div><div class="card-section">
+<div class="card-label">Approach</div>
+<div class="card-body">Executed the revised offline backtest on monthly log growth, training through 2013 and comparing seasonal naive, ARIMA and VAR on the 2014–2015 window.</div>
+</div><div class="card-section">
+<div class="card-label">Results</div>
+<div class="card-body">VAR beat ARIMA and seasonal naive on a 24-month backtest (RMSE 0.16 vs. 0.37 and 0.58).</div>
+</div></details><div class="library-links"><a class="project-link" href="housing_price_timeseries.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/Housing-Price-Timeseries" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="sas"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20V10h4v10 M10 20V4h4v16 M17 20v-7h4v7"/></svg><span class="library-tag">SAS Viya</span></div><h3>U.S. Aviation Industry Trends Analysis</h3><details><summary>Project details</summary><span class="tag">SAS Viya  ·  Visual Analytics  ·  Industry Trends</span><img alt="SAS US Aviation Industry Trends" class="card-img" src="aviation_passengers_dashboard.png"/><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Assess aviation disruption during 2020.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Analyzed passenger traffic, employment and revenue using SAS Viya and five CSV tables.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">Quantified 2020 changes in passengers, employment and revenue, with gaps in the data flagged.</div></div></details><div class="library-links"><a class="project-link" href="sas_us_aviation_industry_trends.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/SAS-US-Aviation-Industry-Trends" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="sas"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20V10h4v10 M10 20V4h4v16 M17 20v-7h4v7"/></svg><span class="library-tag">SAS Viya</span></div><h3>Megacorp Acquisition Analysis</h3><details><summary>Project details</summary><span class="tag">SAS Viya  ·  Visual Analytics  ·  Acquisition Analytics</span><img alt="SAS Megacorp Acquisition Analysis" class="card-img" src="megacorp_exploration_dashboard.png"/><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Explore operational and financial acquisition risks in a fictional company.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Reviewed reliability, facility geography and product-line profit using SAS Viya.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">Identified the loss-making product lines and KPI definitions to align before a decision.</div></div></details><div class="library-links"><a class="project-link" href="sas_megacorp_acquisition.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/SAS-Megacorp-Acquisition-Analysis" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="sas"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20V10h4v10 M10 20V4h4v16 M17 20v-7h4v7"/></svg><span class="library-tag">SAS Viya</span></div><h3>Insight Toys Product &amp; Unit Production Analysis</h3><details><summary>Project details</summary><span class="tag">SAS Viya  ·  Visual Analytics  ·  Operations</span><img alt="SAS Insight Toys Report" class="card-img" src="sas_insight_toys.png"/><div class="card-section">
+<div class="card-label">Problem</div>
+<div class="card-body">A fictitious-company dataset supports a dashboard design for reviewing product performance, customer satisfaction and manufacturing indicators.</div>
+</div><div class="card-section">
+<div class="card-label">Approach</div>
+<div class="card-body">Designed Overview, Product Analysis and Unit Analysis pages, bringing together product quality, production, discards, targets and displayed yield rates. Static exports are available; the native report and source table are not bundled.</div>
+</div><div class="card-section">
+<div class="card-label">Results</div>
+<div class="card-body">Reports 4.02M units produced against a 4.33M target (92.8%), with 115K discards.</div>
+</div></details><div class="library-links"><a class="project-link" href="sas_insight_toys.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="Toys_Report_on_Apr_25__2026.pdf" rel="noopener" target="_blank">View Export</a><a class="project-link" href="https://github.com/Cameron-Batts/SAS-Insight-Toys" rel="noopener" target="_blank">View Repository</a></details></div></article><article class="project-card library-card" data-category="sas"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20V10h4v10 M10 20V4h4v16 M17 20v-7h4v7"/></svg><span class="library-tag">SAS Viya</span></div><h3>Sports Product Line Performance Analysis</h3><details><summary>Project details</summary><span class="tag">SAS Viya  ·  Visual Analytics  ·  Product Analytics</span><img alt="SAS Sports Product Report" class="card-img" src="sas_sports_product.png"/><div class="card-section">
+<div class="card-label">Problem</div>
+<div class="card-body">A product-assortment dashboard was designed to compare reported product counts across four product lines and twelve displayed categories.</div>
+</div><div class="card-section">
+<div class="card-label">Approach</div>
+<div class="card-body">Designed a product-line donut chart, ranked category bars and a product-group treemap. The repository provides a static PDF and image; live interactions and calculation definitions are unavailable.</div>
+</div><div class="card-section">
+<div class="card-label">Results</div>
+<div class="card-body">Clothes is the largest of 12 categories with 884 of 3,151 products.</div>
+</div></details><div class="library-links"><a class="project-link" href="sas_sports_product.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="Product_Analysis_on_Apr_25__2026.pdf" rel="noopener" target="_blank">View Export</a><a class="project-link" href="https://github.com/Cameron-Batts/SAS-Sports-Product" rel="noopener" target="_blank">View Repository</a></details></div></article><article class="project-card library-card" data-category="sas"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20V10h4v10 M10 20V4h4v16 M17 20v-7h4v7"/></svg><span class="library-tag">SAS Viya</span></div><h3>European Customer &amp; Retail Sales Analysis</h3><details><summary>Project details</summary><span class="tag">SAS Viya  ·  Visual Analytics  ·  Customer Analytics</span><img alt="SAS Customer Retail Analysis" class="card-img" src="sas_customer_retail.png"/><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Explore customer distribution and retail activity in a Europe-filtered SAS dashboard.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Review the customer bubble map, retail KPI and PDF filter appendix. The appendix explicitly applies Continent Name = Europe to the customer map and order object.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">Maps European customer distribution alongside retail KPIs.</div></div></details><div class="library-links"><a class="project-link" href="sas_customer_retail.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/SAS-Customer-Retail-Analysis" rel="noopener" target="_blank">View Code</a></details></div></article><article class="project-card library-card" data-category="sas"><div class="library-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20V10h4v10 M10 20V4h4v16 M17 20v-7h4v7"/></svg><span class="library-tag">SAS Viya</span></div><h3>Sports Supplier &amp; Facility Products Analysis</h3><details><summary>Project details</summary><span class="tag">SAS Viya  ·  Visual Analytics  ·  Supply Chain</span><img alt="SAS Facility Products Report" class="card-img" src="sas_facility_products.png"/><div class="card-section"><div class="card-label">Problem</div><div class="card-body">Compare supplier quantities and product assortment across regional dashboard controls.</div></div><div class="card-section"><div class="card-label">Approach</div><div class="card-body">Review the supplier treemap, product-category quantity bars and product-group count table. Region buttons show Australia/Pacific, Europe and North America.</div></div><div class="card-section"><div class="card-label">Results</div><div class="card-body">Compares supplier quantities and product assortment across three regions.</div></div></details><div class="library-links"><a class="project-link" href="sas_facility_products.html" rel="noopener" target="_blank">View Analysis</a><details><summary>Project resources →</summary><a class="project-link" href="https://github.com/Cameron-Batts/SAS-Facility-Products" rel="noopener" target="_blank">View Code</a></details></div></article></div><p id="library-empty" hidden>No matching projects.</p><button type="button" id="library-more" hidden>Load more projects</button></div></section>
+<!-- CONTACT --><section id="contact" class="contact-section"><div class="section"><h2 class="section-title">Let’s Connect</h2><p class="contact-intro">Open to opportunities in data analytics, business analysis and business intelligence.</p><p class="contact-subintro">Bringing healthcare operations experience, analytical capabilities and business leadership to data-driven organizations.</p><div class="contact-cards"><article class="contact-card"><div class="contact-vector"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg></div><h3>Email</h3><p>Professional inquiries</p><a href="mailto:cameron.batts1@gmail.com" >Send Email <span aria-hidden="true">↗</span></a></article><article class="contact-card"><div class="contact-vector"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4v12H3z M3 3h4v3H3z M11 9v12 M11 13c0-6 10-6 10 0v8"/></svg></div><h3>LinkedIn</h3><p>Professional background and networking</p><a href="https://www.linkedin.com/in/cameron-batts" rel="noopener" target="_blank">View Profile <span aria-hidden="true">↗</span></a></article><article class="contact-card"><div class="contact-vector"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1-4-2-6-2 M9 22v-4c-5-1-6-5-4-8-1-2 0-4 0-4l4 2a12 12 0 0 1 6 0l4-2s1 2 0 4c2 3 1 7-4 8v4"/></svg></div><h3>GitHub</h3><p>Technical projects and source code</p><a href="https://github.com/cameron-batts" rel="noopener" target="_blank">View GitHub <span aria-hidden="true">↗</span></a></article><article class="contact-card"><div class="contact-vector"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h8"/></svg></div><h3>Résumé</h3><p>Professional experience and qualifications</p><a href="Cameron_Batts_Resume_PDF.pdf" rel="noopener" target="_blank">View Résumé <span aria-hidden="true">↗</span></a></article></div></div></section><footer class="portfolio-footer"><h2>Cameron Batts</h2><p>Data Analytics | Business Intelligence | Business Operations</p><div class="footer-links" aria-label="Footer navigation"><a href="#home">Home</a><a href="#featured">Featured Projects</a><a href="#work">Project Library</a><a href="#skills">Technical Skills</a><a href="#contact">Contact</a><a href="https://github.com/Cameron-Batts" rel="noopener" target="_blank">GitHub</a><a href="https://www.linkedin.com/in/cameron-batts" rel="noopener" target="_blank">LinkedIn</a></div><hr/><p><a class="validation-link" href="project_validation.html">Project Validation Summary</a></p><p class="copyright">© 2026 Cameron Batts. All rights reserved.</p></footer>
+<script>
+(()=>{const cards=[...document.querySelectorAll('.library-card')],buttons=[...document.querySelectorAll('.library-filters button')],search=document.getElementById('library-search'),more=document.getElementById('library-more');let category='all',limit=6;function render(){const q=search.value.trim().toLowerCase();const matches=cards.filter(c=>(category==='all'||c.dataset.category===category)&&c.textContent.toLowerCase().includes(q));cards.forEach(c=>c.hidden=!matches.slice(0,limit).includes(c));document.getElementById('library-count').textContent='Showing '+Math.min(limit,matches.length)+' of '+matches.length+' projects';more.hidden=limit>=matches.length;document.getElementById('library-empty').hidden=matches.length!==0;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)))}function hash(){const h=location.hash.slice(1);if(buttons.some(b=>b.dataset.filter===h)){category=h;limit=6;search.value='';render();document.getElementById('work').scrollIntoView()}}buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.filter;limit=6;render()}));search.addEventListener('input',()=>{limit=6;render()});more.addEventListener('click',()=>{limit+=6;render()});document.querySelectorAll('[data-library-filter]').forEach(a=>a.addEventListener('click',()=>{category=a.dataset.libraryFilter;limit=6;search.value='';render()}));window.addEventListener('hashchange',hash);render();hash()})();
+</script>
+
+<script>
+(function () {
+  const toggle = document.querySelector('.nav-toggle');
+  const links = document.getElementById('portfolio-nav-links');
+  if (!toggle || !links) return;
+  function setMenu(open) {
+    links.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  }
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  links.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false); toggle.focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('nav')) setMenu(false);
+  });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => {
+    if (event.matches) setMenu(false);
+  });
+})();
+</script>
+</body>
+</html>
+

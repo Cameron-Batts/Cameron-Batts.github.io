@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Book Topic Modeling and Financial Entity Extraction | Cameron Batts</title><style>body{margin:0;background:#f7f8fa;color:#152540;font:16px/1.65 system-ui}main{max-width:950px;margin:auto;padding:32px 24px}h1{font:bold 2.4rem Georgia}h2{border-bottom:2px solid #e8c97a;margin-top:36px}pre{padding:18px;background:white;border-left:3px solid #c9a84c;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}details{margin:16px 0}summary{cursor:pointer}p{overflow-wrap:anywhere}a{color:#1a3560}</style><style>img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%;margin:20px 0}th,td{padding:8px;border-bottom:1px solid #ccd3dc;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#fff}a{color:#1a3560}figure{margin:24px 0}</style></head><body><main><a href="https://cameron-batts.github.io/">← Portfolio</a><h1>Book Topic Modeling and Financial Entity Extraction</h1>
+<p><strong>Author:</strong> Cameron Batts<br />
+<strong>Tools:</strong> Python · Gensim · NLTK · spaCy · pandas · NumPy</p>
+<h2>Validation update - October 22, 2026</h2>
+<p>The full workflow executed on 16,559 book summaries and 4,846 financial sentences, including revised raw-text full-span NER.</p>
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th style="text-align:right">Rerun training-corpus fit score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5topics_2passes</td>
+<td style="text-align:right">431.4384</td>
+</tr>
+<tr>
+<td>10topics_2passes</td>
+<td style="text-align:right">548.1752</td>
+</tr>
+<tr>
+<td>10topics_3passes</td>
+<td style="text-align:right">539.8176</td>
+</tr>
+<tr>
+<td>10topics_5passes</td>
+<td style="text-align:right">532.5633</td>
+</tr>
+</tbody>
+</table>
+<p>Scores retain the source's <code>2 ** (-log_perplexity)</code> calculation and are not held-out evaluation. Aggregate raw-span counts are recorded without redistributing source sentences, names or entity examples. No topic-quality, NER-accuracy or business-outcome benchmark was added.</p>
+<p><a href="https://github.com/Cameron-Batts/Book-Topic-Modeling-and-Financial-NER/blob/main/reports/validation_results.json">Aggregate validation record</a>. <a href="https://github.com/Cameron-Batts/Book-Topic-Modeling-and-Financial-NER/blob/main/validation/rerun_analysis.py">Repeatable validation script</a>. Run <code>python validation/rerun_analysis.py</code> from the project root. Install <code>requirements-validation.txt</code> first; source CSVs stay local.</p>
+<h2>Business Problem</h2>
+<p>Explore themes in a book collection and extract structured information from financial text, while checking whether model outputs are interpretable and useful.</p>
+<h2>Project Approach</h2>
+<ul>
+<li>Preprocess 16,559 name-reduced book summaries with POS-aware lemmatization.</li>
+<li>Train five- and ten-topic LDA models; compare two, three and five passes.</li>
+<li>Inspect topic terms and document mixtures.</li>
+<li>Demonstrate dependency parsing and financial NER across 4,846 news sentences.</li>
+<li>Distinguish baseline token counts from an optional raw-text, full-span extraction workflow.</li>
+</ul>
+<h2>Historical findings and original context</h2>
+<table>
+<thead>
+<tr>
+<th>Topics</th>
+<th style="text-align:right">Passes</th>
+<th style="text-align:right">Original corpus-fit score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">431.44</td>
+</tr>
+<tr>
+<td>10</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">548.17</td>
+</tr>
+<tr>
+<td>10</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">539.82</td>
+</tr>
+<tr>
+<td>10</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">532.56</td>
+</tr>
+</tbody>
+</table>
+<p>These are the supplied <code>2 ** (-log_perplexity)</code> values on the training corpus, not held-out performance. Five broad themes support overview browsing, while ten topics expose finer distinctions. Lower scores alone do not establish the best topic model.</p>
+<p>Baseline NER produced suspicious tags, including <code>mn</code> as GPE and currency tokens as ORG. Destructive preprocessing and counting tokens rather than full entity spans limit interpretation. The revised full-span example was executed; no labeled NER-accuracy assessment was performed.</p>
+<h2>Run</h2>
+<pre><code class="language-bash">python -m pip install -r requirements.txt
+python -m spacy download en_core_web_md
+jupyter lab notebooks/book_topics_and_financial_ner.ipynb
+</code></pre>
+<p>Place permitted local CSV copies in <code>data/</code>; see <code>data/README.md</code>. NLTK downloads its tagger and WordNet at runtime. Preprocessing and LDA training can take several minutes.</p>
+<h2>Files</h2>
+<ul>
+<li><code>notebooks/book_topics_and_financial_ner.ipynb</code>: workflow and saved validation outputs (source-text displays omitted).</li>
+<li><code>reports/book_topics_and_financial_ner.html</code>: readable analysis report.</li>
+<li><code>reports/lda_corpus_fit.csv</code>: original LDA scores.</li>
+<li><code>data/README.md</code>: local data requirements and attribution.</li>
+<li><code>requirements.txt</code>: dependencies.</li>
+<li><code>portfolio_card.html</code>: matching project card.</li>
+</ul>
+<h2>Validation and Limitations</h2>
+<p>The revised workflow was executed during validation. Original numerical context is preserved separately; fresh parsing and aggregate full-span NER outputs are now recorded. No held-out topic evaluation, genre accuracy, NER accuracy or production improvement was measured. Tested numerical/NLP packages are recorded in requirements-validation.txt. Raw datasets, personal examples and local machine paths are omitted from the public package.</p>
+<h2>Sources</h2>
+<p>CMU Book Summary Dataset: https://www.cs.cmu.edu/~dbamman/booksummaries.html . Financial PhraseBank source: Malo et al. (2014), <em>Good debt or bad debt: Detecting semantic orientations in economic texts</em>, https://doi.org/10.1002/asi.23062 . Retain attribution and observe applicable terms.</p>
+<h2>Author</h2>
+<p>Cameron Batts<br />
+GitHub: https://github.com/Cameron-Batts<br />
+Portfolio: https://cameron-batts.github.io</p>
+</main></body></html>
